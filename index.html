@@ -1,0 +1,3408 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密斯卡托尼克大学政校企合作人才市场</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide 图标库 -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.544.0/dist/umd/lucide.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#BB86FC',
+                        secondary: '#03DAC6',
+                        background: '#121212',
+                        surface: '#1E1E1E',
+                        'surface-variant': '#2D2D2D',
+                        error: '#CF6679',
+                        'on-primary': '#000000',
+                        'on-secondary': '#000000',
+                        'on-background': '#FFFFFF',
+                        'on-surface': '#E0E0E0',
+                        'on-surface-variant': '#B0B0B0',
+                        'on-error': '#000000',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'dice-roll': 'dice-roll 1s ease-in-out',
+                    },
+                    keyframes: {
+                        'dice-roll': {
+                            '0%': { transform: 'rotate(0deg) scale(1)' },
+                            '25%': { transform: 'rotate(90deg) scale(1.1)' },
+                            '50%': { transform: 'rotate(180deg) scale(1)' },
+                            '75%': { transform: 'rotate(270deg) scale(1.1)' },
+                            '100%': { transform: 'rotate(360deg) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-effect {
+                background: rgba(30, 30, 30, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .dice-shadow {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+            }
+            .btn-hover-effect:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            }
+            .btn-active-effect:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="glass-effect sticky top-0 z-50 border-b border-white/10">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" id="home-link">
+                <i data-lucide="book-open" class="h-8 w-8 text-primary"></i>
+                <h1 class="text-xl font-bold text-primary">密斯卡托尼克大学政校企合作人才市场</h1>
+            </div>
+            <div id="nav-actions" class="flex items-center space-x-4">
+                <!-- 未登录状态 -->
+                <div id="auth-buttons" class="flex items-center space-x-2">
+                    <button id="login-btn" class="bg-surface hover:bg-surface-variant text-on-surface px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                        <i data-lucide="log-in" class="h-4 w-4 mr-2"></i>登录
+                    </button>
+                    <button id="register-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                        <i data-lucide="user-plus" class="h-4 w-4 mr-2"></i>注册
+                    </button>
+                </div>
+                <!-- 已登录状态 -->
+                <div id="user-menu" class="hidden">
+                    <div class="relative">
+                        <button id="user-menu-button" class="flex items-center space-x-2 focus:outline-none">
+                            <img id="user-avatar" src="https://i.pravatar.cc/150?u=default" alt="用户头像" class="w-8 h-8 rounded-full object-cover border-2 border-primary">
+                            <span id="user-name" class="hidden md:inline-block">用户名</span>
+                            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                        </button>
+                        <div id="user-dropdown" class="absolute right-0 mt-2 w-48 glass-effect rounded-md shadow-lg py-1 hidden z-50">
+                            <a href="#" id="profile-link" class="block px-4 py-2 text-on-surface hover:bg-surface-variant">
+                                <i data-lucide="user" class="h-4 w-4 inline-block mr-2"></i>个人资料
+                            </a>
+                            <a href="#" id="characters-link" class="block px-4 py-2 text-on-surface hover:bg-surface-variant">
+                                <i data-lucide="id-card" class="h-4 w-4 inline-block mr-2"></i>角色卡
+                            </a>
+                            <a href="#" id="admin-link" class="block px-4 py-2 text-on-surface hover:bg-surface-variant hidden">
+                                <i data-lucide="settings" class="h-4 w-4 inline-block mr-2"></i>管理面板
+                            </a>
+                            <hr class="my-1 border-white/10">
+                            <a href="#" id="logout-btn" class="block px-4 py-2 text-on-surface hover:bg-surface-variant">
+                                <i data-lucide="log-out" class="h-4 w-4 inline-block mr-2"></i>退出登录
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow container mx-auto px-4 py-6">
+        <!-- 欢迎页面 -->
+        <section id="welcome-section" class="py-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-2 text-primary">欢迎来到密斯卡托尼克大学</h2>
+                <p class="text-xl text-on-surface-variant italic">——你凝视深渊的履历，将镌刻于人类最后的理智碑文——</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- 骰子工具卡片 -->
+                <div class="glass-effect rounded-lg p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-center mb-4">
+                        <i data-lucide="gamepad-2" class="h-12 w-12 text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">骰子工具</h3>
+                    <p class="text-on-surface-variant mb-4 text-center">快速投掷</p>
+                    <div class="text-center">
+                        <button id="dice-tool-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                            使用骰子工具
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 角色卡管理卡片 -->
+                <div class="glass-effect rounded-lg p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-center mb-4">
+                        <i data-lucide="id-card" class="h-12 w-12 text-secondary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">角色卡管理</h3>
+                    <p class="text-on-surface-variant mb-4 text-center">创建和管理你的角色卡</p>
+                    <div class="text-center">
+                        <button id="character-tool-btn" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                            管理角色卡
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 在线房间卡片 -->
+                <div class="glass-effect rounded-lg p-6 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="h-12 w-12 text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-center">在线房间</h3>
+                    <p class="text-on-surface-variant mb-4 text-center">创建/加入在线房间</p>
+                    <div class="text-center">
+                        <button id="room-tool-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                            进入房间
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 公告栏 -->
+            <div class="glass-effect rounded-lg p-6 mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold flex items-center">
+                        <i data-lucide="megaphone" class="h-5 w-5 mr-2 text-primary"></i>
+                        公告栏
+                    </h3>
+                    <button id="refresh-announcements" class="text-on-surface-variant hover:text-on-surface">
+                        <i data-lucide="refresh-cw" class="h-5 w-5"></i>
+                    </button>
+                </div>
+                <div id="announcements-container" class="space-y-4">
+                    <!-- 公告内容将通过JavaScript动态加载 -->
+                    <div class="animate-pulse">
+                        <div class="h-4 bg-surface-variant rounded w-3/4 mb-2"></div>
+                        <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                        <div class="h-4 bg-surface-variant rounded w-5/6"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 骰子工具页面 -->
+        <section id="dice-section" class="py-8 hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <i data-lucide="dice" class="h-6 w-6 mr-2 text-primary"></i>
+                    骰子工具
+                </h2>
+                <p class="text-on-surface-variant mb-4">点击下方骰子进行投掷，结果将显示在右侧</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 骰子区域 -->
+                <div class="glass-effect rounded-lg p-6 lg:col-span-2">
+                    <h3 class="text-xl font-semibold mb-4">骰子</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- d100 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d100 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="100">
+                                <span class="text-2xl font-bold text-primary">d100</span>
+                                <span class="text-sm text-on-surface-variant">百分比</span>
+                            </button>
+                        </div>
+                        
+                        <!-- d20 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d20 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="20">
+                                <span class="text-2xl font-bold text-secondary">d20</span>
+                                <span class="text-sm text-on-surface-variant">20面</span>
+                            </button>
+                        </div>
+                        
+                        <!-- d12 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d12 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="12">
+                                <span class="text-2xl font-bold text-primary">d12</span>
+                                <span class="text-sm text-on-surface-variant">12面</span>
+                            </button>
+                        </div>
+                        
+                        <!-- d10 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d10 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="10">
+                                <span class="text-2xl font-bold text-secondary">d10</span>
+                                <span class="text-sm text-on-surface-variant">10面</span>
+                            </button>
+                        </div>
+                        
+                        <!-- d8 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d8 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="8">
+                                <span class="text-2xl font-bold text-primary">d8</span>
+                                <span class="text-sm text-on-surface-variant">8面</span>
+                            </button>
+                        </div>
+                        
+                        <!-- d6 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d6 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="6">
+                                <span class="text-2xl font-bold text-secondary">d6</span>
+                                <span class="text-sm text-on-surface-variant">6面</span>
+                            </button>
+                        </div>
+                        
+                        <!-- d4 -->
+                        <div class="dice-container">
+                            <button class="dice-btn d4 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="4">
+                                <span class="text-2xl font-bold text-primary">d4</span>
+                                <span class="text-sm text-on-surface-variant">4面</span>
+                            </button>
+                        </div>
+                        
+                        <!-- 自定义骰子 -->
+                        <div class="dice-container">
+                            <button id="custom-dice-btn" class="w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all">
+                                <span class="text-2xl font-bold text-secondary">自定义</span>
+                                <span class="text-sm text-on-surface-variant">输入数值或公式 (如: 3+2)</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 自定义骰子输入框 -->
+                    <div id="custom-dice-input" class="mt-4 hidden">
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="custom-dice-value" class="bg-surface-variant text-on-surface rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primary" placeholder="输入数值或公式 (如: 3+2)">
+                            <button id="roll-custom-dice" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                                投掷
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 结果区域 -->
+                <div class="glass-effect rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">投掷结果</h3>
+                    <div id="dice-result" class="text-center py-8">
+                        <div class="text-6xl font-bold text-primary mb-2">—</div>
+                        <div class="text-on-surface-variant">点击骰子进行投掷</div>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold mt-6 mb-4">历史记录</h3>
+                    <div id="dice-history" class="max-h-60 overflow-y-auto space-y-2">
+                        <!-- 历史记录将通过JavaScript动态加载 -->
+                        <div class="text-center text-on-surface-variant py-4">
+                            暂无投掷记录
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 角色卡管理页面 -->
+        <section id="characters-section" class="py-8 hidden">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i data-lucide="id-card" class="h-6 w-6 mr-2 text-secondary"></i>
+                    角色卡管理
+                </h2>
+                <button id="create-character-btn" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                    <i data-lucide="plus" class="h-4 w-4 mr-2"></i>
+                    创建角色卡
+                </button>
+                <button class="back-btn bg-surface hover:bg-surface-variant text-on-surface px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i>返回
+                </button>
+            </div>
+            
+            <div id="characters-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 角色卡将通过JavaScript动态加载 -->
+                <div class="animate-pulse glass-effect rounded-lg p-6">
+                    <div class="h-12 bg-surface-variant rounded w-3/4 mb-4"></div>
+                    <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                    <div class="h-4 bg-surface-variant rounded w-5/6 mb-4"></div>
+                    <div class="flex justify-end">
+                        <div class="h-8 bg-surface-variant rounded w-24"></div>
+                    </div>
+                </div>
+                <div class="animate-pulse glass-effect rounded-lg p-6">
+                    <div class="h-12 bg-surface-variant rounded w-2/3 mb-4"></div>
+                    <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                    <div class="h-4 bg-surface-variant rounded w-4/5 mb-4"></div>
+                    <div class="flex justify-end">
+                        <div class="h-8 bg-surface-variant rounded w-24"></div>
+                    </div>
+                </div>
+                <div class="animate-pulse glass-effect rounded-lg p-6">
+                    <div class="h-12 bg-surface-variant rounded w-3/5 mb-4"></div>
+                    <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                    <div class="h-4 bg-surface-variant rounded w-5/6 mb-4"></div>
+                    <div class="flex justify-end">
+                        <div class="h-8 bg-surface-variant rounded w-24"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 房间管理页面 -->
+        <section id="rooms-section" class="py-8 hidden">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i data-lucide="users" class="h-6 w-6 mr-2 text-primary"></i>
+                    在线房间
+                </h2>
+                <button id="create-room-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                    <i data-lucide="plus" class="h-4 w-4 mr-2"></i>
+                    创建房间
+                </button>
+                <button class="back-btn bg-surface hover:bg-surface-variant text-on-surface px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i>返回
+                </button>
+            </div>
+            
+            <div id="rooms-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 房间将通过JavaScript动态加载 -->
+                <div class="animate-pulse glass-effect rounded-lg p-6">
+                    <div class="h-12 bg-surface-variant rounded w-3/4 mb-4"></div>
+                    <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                    <div class="h-4 bg-surface-variant rounded w-5/6 mb-4"></div>
+                    <div class="flex justify-end">
+                        <div class="h-8 bg-surface-variant rounded w-24"></div>
+                    </div>
+                </div>
+                <div class="animate-pulse glass-effect rounded-lg p-6">
+                    <div class="h-12 bg-surface-variant rounded w-2/3 mb-4"></div>
+                    <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                    <div class="h-4 bg-surface-variant rounded w-4/5 mb-4"></div>
+                    <div class="flex justify-end">
+                        <div class="h-8 bg-surface-variant rounded w-24"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 房间内部页面 -->
+        <section id="room-interior-section" class="py-8 hidden">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 id="room-name-header" class="text-2xl font-bold flex items-center">
+                    <i data-lucide="users" class="h-6 w-6 mr-2 text-primary"></i>
+                    房间名称
+                </h2>
+                <div class="flex space-x-2">
+                    <button id="room-settings-btn" class="bg-surface hover:bg-surface-variant text-on-surface px-3 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                        <i data-lucide="settings" class="h-4 w-4"></i>
+                    </button>
+                    <button id="leave-room-btn" class="bg-error hover:bg-error/90 text-on-error px-3 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                        <i data-lucide="log-out" class="h-4 w-4 mr-1"></i>
+                        离开
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 左侧：房间信息、成员列表、快速参考规则 -->
+                <div class="glass-effect rounded-lg p-6 space-y-6">
+                    <!-- 房间信息 -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">房间信息</h3>
+                        <div id="room-announcement" class="p-4 bg-surface-variant rounded-md">
+                            <!-- 房间公告将通过JavaScript动态加载 -->
+                            <div class="animate-pulse">
+                                <div class="h-4 bg-surface rounded w-full mb-2"></div>
+                                <div class="h-4 bg-surface rounded w-5/6"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 成员列表 -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">成员列表</h3>
+                        <div id="room-members" class="space-y-3">
+                            <!-- 成员列表将通过JavaScript动态加载 -->
+                            <div class="animate-pulse flex items-center space-x-3">
+                                <div class="h-8 w-8 bg-surface-variant rounded-full"></div>
+                                <div class="h-4 bg-surface-variant rounded w-3/4"></div>
+                            </div>
+                            <div class="animate-pulse flex items-center space-x-3">
+                                <div class="h-8 w-8 bg-surface-variant rounded-full"></div>
+                                <div class="h-4 bg-surface-variant rounded w-2/3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 快速参考规则（表格格式，加线分区） -->
+                    <div id="quick-reference-rules">
+                        <h3 class="text-xl font-semibold mb-4">快速参考规则</h3>
+                        <div class="bg-surface-variant/50 rounded-lg p-4 text-sm">
+                            <h4 class="font-semibold mb-3 pb-2 border-b border-white/10" style="font-weight: bold; font-size: 14px; color: rgb(3, 218, 198);">检定结果参考</h4>
+                            <div class="bg-surface/50 rounded-lg border border-white/10 overflow-hidden mb-4">
+                                <div class="grid grid-cols-3 gap-px bg-white/10">
+                                    <!-- 大失败 -->
+                                    <div class="p-2 bg-surface/80">
+                                        <div class="text-center font-medium text-xs mb-1">大失败</div>
+                                        <div class="text-center text-sm">100/96+</div>
+                                    </div>
+                                    <!-- 失败 -->
+                                    <div class="p-2 bg-surface/80">
+                                        <div class="text-center font-medium text-xs mb-1">失败</div>
+                                        <div class="text-center text-sm">&gt;技能</div>
+                                    </div>
+                                    <!-- 成功 -->
+                                    <div class="p-2 bg-surface/80">
+                                        <div class="text-center font-medium text-xs mb-1">成功</div>
+                                        <div class="text-center text-sm">≤技能</div>
+                                    </div>
+                                </div>
+                                <div class="h-px bg-white/10 my-px"></div>
+                                <div class="grid grid-cols-2 gap-px bg-white/10">
+                                    <!-- 困难 -->
+                                    <div class="p-2 bg-surface/80">
+                                        <div class="text-center font-medium text-xs mb-1">困难</div>
+                                        <div class="text-center text-sm">1/2值</div>
+                                    </div>
+                                    <!-- 极难 -->
+                                    <div class="p-2 bg-surface/80">
+                                        <div class="text-center font-medium text-xs mb-1">极难</div>
+                                        <div class="text-center text-sm">1/5值</div>
+                                    </div>
+                                </div>
+                                <div class="p-2 bg-primary/10 border-t border-white/10">
+                                    <div class="text-center font-medium text-xs mb-1">大成功</div>
+                                    <div class="text-center text-sm">1</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4 pb-3 border-b border-white/10">
+                                <h4 class="font-semibold mb-2" style="color: rgb(3, 218, 198);">特殊规则</h4>
+                                <p class="mb-2">孤注一骰：使用孤注一骰来重投上一次检定结果，需要合理的解释重掷原因，战斗和理智检定不能执行孤注一骰。</p>
+                            </div>
+                            
+                            <div class="mb-4 pb-3 border-b border-white/10">
+                                <h4 class="font-semibold mb-2" style="color: rgb(3, 218, 198);">恢复规则</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p><strong>【急救】</strong> 回复1点体力</p>
+                                    </div>
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p><strong>【医学】</strong> 回复1D3点体力</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4 pb-3 border-b border-white/10">
+                                <h4 class="font-semibold mb-2" style="color: rgb(3, 218, 198);">状态说明</h4>
+                                <div class="space-y-2">
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p><strong>重伤</strong>：一次受到最大生命值一半的伤害</p>
+                                    </div>
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p><strong>昏迷</strong>：HP=0但并未[重伤]</p>
+                                    </div>
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p><strong>濒死</strong>：HP=0且受到[重伤]。需要用[急救]摆脱濒死状态，并用[医学]进行后续治疗。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2" style="color: rgb(3, 218, 198);">长期恢复</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p>无重伤下每天自然回复1点体力</p>
+                                    </div>
+                                    <div class="p-2 bg-surface/30 rounded border border-white/5">
+                                        <p>重伤时每周做1次恢复检定</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧：聊天与投掷记录、角色卡、骰子 -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- 聊天和骰子记录区域 -->
+                    <div class="glass-effect rounded-lg p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-semibold">聊天与投掷记录</h3>
+                            <button id="export-chat-btn" class="bg-surface hover:bg-surface-variant text-on-surface px-3 py-1 rounded-md text-sm transition-all btn-hover-effect btn-active-effect flex items-center">
+                                <i data-lucide="download" class="h-4 w-4 mr-1"></i>
+                                导出记录
+                            </button>
+                        </div>
+                        <div id="room-chat" class="h-80 overflow-y-auto mb-4 space-y-4 p-2">
+                            <!-- 聊天和骰子记录将通过JavaScript动态加载 -->
+                            <div class="animate-pulse">
+                                <div class="h-4 bg-surface-variant rounded w-3/4 mb-2"></div>
+                                <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                                <div class="h-4 bg-surface-variant rounded w-5/6"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 聊天输入框 -->
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="room-chat-input" placeholder="输入消息..." class="bg-surface-variant text-on-surface rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button id="room-send-message" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                                <i data-lucide="send" class="h-5 w-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <!-- 骰子区域 -->
+                    <div class="glass-effect rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-semibold">骰子</h3>
+                            <div id="secret-dice-toggle" class="hidden">
+                                <button id="toggle-secret-dice" class="bg-surface hover:bg-surface-variant text-on-surface px-2 py-1 rounded-md text-xs transition-all btn-hover-effect btn-active-effect flex items-center">
+                                    <i data-lucide="eye-off" class="h-3 w-3 mr-1"></i>
+                                    <span id="secret-dice-status">开启暗骰</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 gap-2">
+                            <!-- d100 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d100 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="100">
+                                    <span class="text-lg font-bold text-primary">d100</span>
+                                </button>
+                            </div>
+                            
+                            <!-- d20 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d20 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="20">
+                                    <span class="text-lg font-bold text-secondary">d20</span>
+                                </button>
+                            </div>
+                            
+                            <!-- d12 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d12 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="12">
+                                    <span class="text-lg font-bold text-primary">d12</span>
+                                </button>
+                            </div>
+                            
+                            <!-- d10 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d10 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="10">
+                                    <span class="text-lg font-bold text-secondary">d10</span>
+                                </button>
+                            </div>
+                            
+                            <!-- d8 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d8 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="8">
+                                    <span class="text-lg font-bold text-primary">d8</span>
+                                </button>
+                            </div>
+                            
+                            <!-- d6 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d6 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="6">
+                                    <span class="text-lg font-bold text-secondary">d6</span>
+                                </button>
+                            </div>
+                            
+                            <!-- d4 -->
+                            <div class="dice-container">
+                                <button class="room-dice-btn d4 w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all" data-dice="4">
+                                    <span class="text-lg font-bold text-primary">d4</span>
+                                </button>
+                            </div>
+                            
+                            <!-- 自定义骰子 -->
+                            <div class="dice-container">
+                                <button id="room-custom-dice-btn" class="w-full aspect-square glass-effect rounded-lg flex flex-col items-center justify-center dice-shadow hover:bg-surface-variant transition-all">
+                                    <span class="text-sm font-bold text-tertiary">自定义</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 自定义骰子输入框 -->
+                        <div id="room-custom-dice-input" class="mt-3 hidden">
+                            <div class="flex items-center space-x-2">
+                                <input type="text" id="room-custom-dice-value" class="bg-surface-variant text-on-surface rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primary" placeholder="输入数值或公式 (如: 3+2)">
+                                <button id="room-roll-custom-dice" class="bg-primary hover:bg-primary/90 text-on-primary px-3 py-2 rounded-md transition-all btn-hover-effect btn-active-effect text-sm">
+                                    投掷
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 角色卡信息 -->
+                    <div id="character-info" class="glass-effect rounded-lg p-6 hidden">
+                        <h3 class="text-xl font-semibold mb-4 text-primary" style="color: rgb(255, 255, 255);">角色卡信息</h3>
+                        <div class="bg-surface-variant/30 rounded-lg p-4 border border-surface-variant/50">
+                            <div class="mb-4">
+                                <h4 id="character-name-display" class="font-bold text-lg text-tertiary" style="color: rgb(187, 134, 252);">石井春树</h4>
+                                <p id="character-occupation-display" class="text-sm text-on-surface-variant"></p>
+                            </div>
+                            
+                            <!-- 基本属性 -->
+                            <div class="mb-4">
+                                <h5 class="font-semibold mb-2 text-secondary">基本属性</h5>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">力量:</span>
+                                        <span id="character-strength" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">敏捷:</span>
+                                        <span id="character-dexterity" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">智力:</span>
+                                        <span id="character-intelligence" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">体质:</span>
+                                        <span id="character-constitution" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">外貌:</span>
+                                        <span id="character-appearance" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">教育:</span>
+                                        <span id="character-education" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">体型:</span>
+                                        <span id="character-size" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="w-12">幸运:</span>
+                                        <span id="character-luck" class="character-attribute font-medium cursor-pointer hover:text-primary active:text-secondary text-center w-10 h-8 flex items-center justify-center rounded transition-colors duration-200"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 技能列表 -->
+                            <div>
+                                <h5 class="font-semibold mb-2 text-secondary">技能</h5>
+                                <div id="character-skills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-40 overflow-y-auto">
+                                    <!-- 技能列表将通过JavaScript动态加载 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人资料页面（修改后：履历移至头像右侧） -->
+        <section id="profile-section" class="py-8 hidden">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i data-lucide="user" class="h-6 w-6 mr-2 text-primary"></i>
+                    个人资料
+                </h2>
+                <button class="back-btn bg-surface hover:bg-surface-variant text-on-surface px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i>返回
+                </button>
+            </div>
+            
+            <div class="glass-effect rounded-lg p-6">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <!-- 左侧头像区域 -->
+                    <div class="flex flex-col items-center md:items-start md:w-48">
+                        <img id="profile-avatar" src="" alt="用户头像" class="w-32 h-32 rounded-full object-cover border-4 border-primary mb-4">
+                        <button id="change-avatar-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                            <i data-lucide="camera" class="h-4 w-4 mr-2"></i>
+                            修改头像
+                        </button>
+                    </div>
+                    
+                    <!-- 右侧信息区（包含用户名、修改密码按钮和履历） -->
+                    <div class="flex-1 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <label class="block text-sm font-medium text-on-surface-variant mb-1">用户名</label>
+                                <p id="profile-username" class="text-lg font-medium"></p>
+                            </div>
+                            <button id="change-password-btn" class="bg-surface hover:bg-surface-variant text-on-surface px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center w-fit">
+                                <i data-lucide="key" class="h-4 w-4 mr-2"></i>
+                                修改密码
+                            </button>
+                        </div>
+                        
+                        <!-- 个人履历（移到右侧） -->
+                        <div class="mt-4">
+                            <h3 class="text-xl font-semibold mb-2">个人履历</h3>
+                            <div class="bg-surface-variant/50 rounded-lg p-4">
+                                <p id="profile-biography" class="whitespace-pre-wrap"></p>
+                                <button id="edit-biography-btn" class="mt-4 bg-surface hover:bg-surface-variant text-on-surface px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect flex items-center">
+                                    <i data-lucide="edit" class="h-4 w-4 mr-2"></i>
+                                    编辑履历
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 管理面板页面 -->
+        <section id="admin-section" class="py-8 hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i data-lucide="settings" class="h-6 w-6 mr-2 text-primary"></i>
+                    管理面板
+                </h2>
+                <p class="text-on-surface-variant mb-4">管理员功能，用于管理用户和公告</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 用户管理 -->
+                <div class="glass-effect rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold">用户管理</h3>
+                        <button id="create-user-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-3 py-1 rounded-md text-sm transition-all btn-hover-effect btn-active-effect flex items-center">
+                            <i data-lucide="plus" class="h-3 w-3 mr-1"></i>
+                            创建用户
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-white/10">
+                                    <th class="text-left py-2 px-3">用户名</th>
+                                    <th class="text-left py-2 px-3">角色</th>
+                                    <th class="text-left py-2 px-3">状态</th>
+                                    <th class="text-left py-2 px-3">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- 用户列表将通过JavaScript动态加载 -->
+                                <tr class="animate-pulse">
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-24"></div></td>
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-16"></div></td>
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-16"></div></td>
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-32"></div></td>
+                                </tr>
+                                <tr class="animate-pulse">
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-20"></div></td>
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-16"></div></td>
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-16"></div></td>
+                                    <td class="py-2 px-3"><div class="h-4 bg-surface-variant rounded w-32"></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 公告管理 -->
+                <div class="glass-effect rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold">公告管理</h3>
+                        <button id="create-announcement-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-3 py-1 rounded-md text-sm transition-all btn-hover-effect btn-active-effect flex items-center">
+                            <i data-lucide="plus" class="h-3 w-3 mr-1"></i>
+                            创建公告
+                        </button>
+                    </div>
+                    <div id="admin-announcements" class="space-y-4">
+                        <!-- 公告列表将通过JavaScript动态加载 -->
+                        <div class="animate-pulse">
+                            <div class="h-4 bg-surface-variant rounded w-3/4 mb-2"></div>
+                            <div class="h-4 bg-surface-variant rounded w-full mb-2"></div>
+                            <div class="h-4 bg-surface-variant rounded w-5/6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="glass-effect border-t border-white/10 py-4">
+        <div class="container mx-auto px-4 text-center text-on-surface-variant">
+            <p>© 2025 密斯卡托尼克大学政校企合作人才市场</p>
+            <p class="text-sm mt-1">——你凝视深渊的履历，将镌刻于人类最后的理智碑文——</p>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <!-- 登录模态框 -->
+    <div id="login-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">登录</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-username" class="block text-sm font-medium mb-1">用户名</label>
+                    <input type="text" id="login-username" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium mb-1">密码</label>
+                    <input type="password" id="login-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember-me" class="h-4 w-4 text-primary bg-surface-variant border-surface-variant rounded focus:ring-primary">
+                        <label for="remember-me" class="ml-2 block text-sm">记住我</label>
+                    </div>
+                    <a href="#" class="text-sm text-primary hover:underline">忘记密码？</a>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        登录
+                    </button>
+                </div>
+                <div class="text-center text-sm">
+                    <span>还没有账号？</span>
+                    <button type="button" id="switch-to-register" class="text-primary hover:underline">注册</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="register-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">注册</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="register-form" class="space-y-4">
+                <div>
+                    <label for="register-username" class="block text-sm font-medium mb-1">用户名</label>
+                    <input type="text" id="register-username" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="register-password" class="block text-sm font-medium mb-1">密码</label>
+                    <input type="password" id="register-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="register-confirm-password" class="block text-sm font-medium mb-1">确认密码</label>
+                    <input type="password" id="register-confirm-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        注册
+                    </button>
+                </div>
+                <div class="text-center text-sm">
+                    <span>已有账号？</span>
+                    <button type="button" id="switch-to-login" class="text-primary hover:underline">登录</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 创建角色卡模态框（已修改 ID，添加 modal- 前缀） -->
+    <div id="create-character-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="character-modal-title" class="text-xl font-semibold">创建角色卡</h3>
+                <input type="hidden" id="modal-character-id-input">
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="create-character-form" class="space-y-4">
+                <div>
+                    <label for="modal-character-name" class="block text-sm font-medium mb-1">角色名称</label>
+                    <div class="flex space-x-2">
+                        <input type="text" id="modal-character-name" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                        <button type="button" id="random-name-btn" class="bg-primary hover:bg-primary/90 text-on-primary px-3 py-2 rounded-md transition-all btn-hover-effect btn-active-effect whitespace-nowrap">
+                            <i data-lucide="dice" class="h-4 w-4 inline-block mr-1"></i>
+                            随机名称
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="modal-character-age" class="block text-sm font-medium mb-1">年龄</label>
+                        <input type="number" id="modal-character-age" min="1" max="150" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-gender" class="block text-sm font-medium mb-1">性别</label>
+                        <select id="modal-character-gender" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="modal-character-occupation" class="block text-sm font-medium mb-1">职业</label>
+                    <input type="text" id="modal-character-occupation" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label for="modal-character-strength" class="block text-sm font-medium mb-1">力量</label>
+                        <input type="number" id="modal-character-strength" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-dexterity" class="block text-sm font-medium mb-1">敏捷</label>
+                        <input type="number" id="modal-character-dexterity" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-intelligence" class="block text-sm font-medium mb-1">智力</label>
+                        <input type="number" id="modal-character-intelligence" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-constitution" class="block text-sm font-medium mb-1">体质</label>
+                        <input type="number" id="modal-character-constitution" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label for="modal-character-appearance" class="block text-sm font-medium mb-1">外貌</label>
+                        <input type="number" id="modal-character-appearance" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-education" class="block text-sm font-medium mb-1">教育</label>
+                        <input type="number" id="modal-character-education" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-size" class="block text-sm font-medium mb-1">体型</label>
+                        <input type="number" id="modal-character-size" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                    <div>
+                        <label for="modal-character-luck" class="block text-sm font-medium mb-1">幸运</label>
+                        <input type="number" id="modal-character-luck" min="1" max="100" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1">技能</label>
+                    <div id="skills-container" class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <input type="text" class="skill-name bg-surface-variant text-on-surface rounded-md px-3 py-2 flex-grow focus:outline-none focus:ring-2 focus:ring-primary" placeholder="技能名称">
+                            <input type="number" class="skill-value bg-surface-variant text-on-surface rounded-md px-3 py-2 w-20 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="100" placeholder="数值">
+                            <button type="button" class="remove-skill text-error hover:text-error/80">
+                                <i data-lucide="x" class="h-5 w-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-skill" class="mt-2 text-primary hover:underline flex items-center">
+                        <i data-lucide="plus" class="h-4 w-4 mr-1"></i>
+                        添加技能
+                    </button>
+                </div>
+                
+                <div>
+                    <button type="submit" class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        创建角色卡
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 创建房间模态框 -->
+    <div id="create-room-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">创建房间</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="create-room-form" class="space-y-4">
+                <div>
+                    <label for="room-name" class="block text-sm font-medium mb-1">房间名称</label>
+                    <input type="text" id="room-name" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="room-announcement" class="block text-sm font-medium mb-1">房间公告 <span class="text-on-surface-variant text-xs">(可选)</span></label>
+                    <textarea id="room-announcement-input" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary h-24" placeholder="输入房间公告或说明..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">选择角色卡</label>
+                    <select id="room-character-select" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                        <!-- 角色卡选项将通过JavaScript动态加载 -->
+                        <option value="">请先创建角色卡</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        创建房间
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 房间设置模态框 -->
+    <div id="room-settings-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">房间设置</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="room-settings-form" class="space-y-4">
+                <div>
+                    <label for="room-name-edit" class="block text-sm font-medium mb-1">房间名称</label>
+                    <input type="text" id="room-name-edit" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="room-announcement-edit" class="block text-sm font-medium mb-1">房间公告</label>
+                    <textarea id="room-announcement-edit" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary h-24" required=""></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        保存设置
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 创建公告模态框 -->
+    <div id="create-announcement-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">创建公告</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="create-announcement-form" class="space-y-4">
+                <div>
+                    <label for="announcement-title" class="block text-sm font-medium mb-1">标题</label>
+                    <input type="text" id="announcement-title" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="announcement-content" class="block text-sm font-medium mb-1">内容</label>
+                    <textarea id="announcement-content" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary h-32" required=""></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        创建公告
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 修改头像模态框 -->
+    <div id="change-avatar-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">修改头像</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="change-avatar-form" class="space-y-4">
+                <div>
+                    <label for="avatar-file" class="block text-sm font-medium mb-1">上传头像</label>
+                    <input type="file" id="avatar-file" accept="image/*" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-on-surface-variant mb-2">支持 JPG、PNG、GIF 格式，文件大小不超过 2MB</p>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        保存头像
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 修改密码模态框 -->
+    <div id="change-password-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">修改密码</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="change-password-form" class="space-y-4">
+                <div>
+                    <label for="current-password" class="block text-sm font-medium mb-1">当前密码</label>
+                    <input type="password" id="current-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="new-password" class="block text-sm font-medium mb-1">新密码</label>
+                    <input type="password" id="new-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium mb-1">确认新密码</label>
+                    <input type="password" id="confirm-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        修改密码
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 编辑履历模态框 -->
+    <div id="edit-biography-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">编辑履历</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="edit-biography-form" class="space-y-4">
+                <div>
+                    <label for="biography-content" class="block text-sm font-medium mb-1">个人履历</label>
+                    <textarea id="biography-content" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary h-40" required=""></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        保存履历
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 创建用户模态框 -->
+    <div id="create-user-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">创建用户</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <form id="create-user-form" class="space-y-4">
+                <div>
+                    <label for="create-username" class="block text-sm font-medium mb-1">用户名</label>
+                    <input type="text" id="create-username" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="create-password" class="block text-sm font-medium mb-1">密码</label>
+                    <input type="password" id="create-password" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                </div>
+                <div>
+                    <label for="create-role" class="block text-sm font-medium mb-1">角色</label>
+                    <select id="create-role" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                        <option value="user">用户</option>
+                        <option value="admin">管理员</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="create-status" class="block text-sm font-medium mb-1">状态</label>
+                    <select id="create-status" class="w-full bg-surface-variant text-on-surface rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required="">
+                        <option value="approved">已批准</option>
+                        <option value="pending">待审核</option>
+                        <option value="rejected">已拒绝</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                        创建用户
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="toast" class="fixed bottom-4 right-4 glass-effect rounded-lg p-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 max-w-xs">
+        <div class="flex items-start">
+            <div id="toast-icon" class="mr-3 mt-0.5">
+                <!-- 图标将通过JavaScript动态设置 -->
+            </div>
+            <div class="flex-1">
+                <p id="toast-title" class="font-medium"></p>
+                <p id="toast-message" class="text-sm text-on-surface-variant mt-1"></p>
+            </div>
+            <button id="close-toast" class="ml-4 text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 暗骰结果模态框 -->
+    <div id="secret-dice-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">暗骰结果</h3>
+                <button class="close-modal text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <div class="text-center py-8">
+                <div id="secret-dice-result" class="text-6xl font-bold text-primary mb-4">—</div>
+                <p class="text-on-surface-variant">这是一个只有KP能看到的暗骰结果</p>
+            </div>
+            <div class="text-center">
+                <button id="confirm-secret-dice" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                    确认
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript（完整版，包含所有修复） -->
+    <script>
+        // 初始化Lucide图标
+        lucide.createIcons();
+        
+        // 数据存储
+        const AppData = {
+            // 当前用户
+            currentUser: null,
+            
+            // 当前角色卡
+            currentCharacter: null,
+            
+            // 当前房间
+            currentRoom: null,
+            
+            // 所有用户
+            users: [
+                {
+                    id: "user1",
+                    username: "Llinx",
+                    password: "1033532405", // 实际应用中应该加密存储
+                    role: "admin",
+                    avatar: "https://i.pravatar.cc/150?u=Llinx",
+                    status: "approved",
+                    createdAt: new Date().toISOString(),
+                    lastLogin: new Date().toISOString()
+                },
+                {
+                    id: "user2",
+                    username: "player1",
+                    password: "player123", // 实际应用中应该加密存储
+                    role: "user",
+                    avatar: "https://i.pravatar.cc/150?u=player1",
+                    status: "approved",
+                    createdAt: new Date().toISOString(),
+                    lastLogin: new Date().toISOString()
+                }
+            ],
+            
+            // 所有角色卡
+            characters: [
+                {
+                    id: "char1",
+                    userId: "user2",
+                    name: "调查员张三",
+                    avatar: "https://i.pravatar.cc/150?u=char1",
+                    attributes: {
+                        strength: 50,
+                        dexterity: 60,
+                        intelligence: 70,
+                        constitution: 55,
+                        age: 30,
+                        gender: "male",
+                        occupation: "记者"
+                    },
+                    skills: [
+                        { name: "侦查", value: 65 },
+                        { name: "心理学", value: 60 },
+                        { name: "说服", value: 55 },
+                        { name: "潜行", value: 45 }
+                    ],
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                }
+            ],
+            
+            // 所有房间
+            rooms: [
+                {
+                    id: "room1",
+                    name: "克苏鲁的呼唤：黑暗边缘",
+                    description: "一个普通的小镇，隐藏着不为人知的秘密...",
+                    announcement: "欢迎来到克苏鲁的呼唤跑团！请遵守规则，享受游戏！",
+                    ownerId: "user1",
+                    status: "active",
+                    members: [
+                        { userId: "user1", characterId: null, role: "kp" },
+                        { userId: "user2", characterId: "char1", role: "player" }
+                    ],
+                    diceLogs: [
+                        { userId: "user2", characterId: "char1", diceType: "d100", result: 75, timestamp: new Date().toISOString(), message: "张三进行侦查检定" },
+                        { userId: "user1", characterId: null, diceType: "d100", result: 30, timestamp: new Date(Date.now() - 60000).toISOString(), message: "KP投掷暗骰" }
+                    ],
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                }
+            ],
+            
+            // 所有公告
+            announcements: [
+                {
+                    id: "ann1",
+                    title: "网站更新公告",
+                    content: "我们更新了网站，增加了新功能，修复了已知问题。欢迎大家体验！",
+                    authorId: "user1",
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    isActive: true
+                },
+                {
+                    id: "ann2",
+                    title: "跑团活动通知",
+                    content: "本周六晚上8点，将举行一场线上跑团活动，欢迎大家参加！",
+                    authorId: "user1",
+                    createdAt: new Date(Date.now() - 86400000).toISOString(),
+                    updatedAt: new Date(Date.now() - 86400000).toISOString(),
+                    isActive: true
+                }
+            ],
+            
+            // 骰子历史记录
+            diceHistory: [],
+            
+            // 保存数据到localStorage
+            saveData() {
+                localStorage.setItem('cocAppData', JSON.stringify({
+                    users: this.users,
+                    characters: this.characters,
+                    rooms: this.rooms,
+                    announcements: this.announcements,
+                    diceHistory: this.diceHistory
+                }));
+            },
+            
+            // 从localStorage加载数据
+            loadData() {
+                const savedData = localStorage.getItem('cocAppData');
+                if (savedData) {
+                    const parsedData = JSON.parse(savedData);
+                    this.users = parsedData.users || this.users;
+                    this.characters = parsedData.characters || this.characters;
+                    this.rooms = parsedData.rooms || this.rooms;
+                    this.announcements = parsedData.announcements || this.announcements;
+                    this.diceHistory = parsedData.diceHistory || this.diceHistory;
+                }
+            },
+            
+            // 生成唯一ID
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+            }
+        };
+        
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', () => {
+            // 加载数据
+            AppData.loadData();
+            
+            // 检查是否有保存的登录状态
+            const savedUser = localStorage.getItem('cocCurrentUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                const foundUser = AppData.users.find(u => u.id === user.id);
+                if (foundUser && foundUser.status === 'approved') {
+                    AppData.currentUser = foundUser;
+                    updateUserInterface();
+                }
+            }
+            
+            // 初始化页面
+            showSection('welcome-section');
+            loadAnnouncements();
+            
+            // 绑定事件
+            bindEvents();
+            
+            // 标题点击返回首页
+            document.getElementById('home-link').addEventListener('click', () => {
+                showSection('welcome-section');
+            });
+        });
+        
+        // 绑定事件
+        function bindEvents() {
+            // 绑定所有返回按钮
+            document.querySelectorAll('.back-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 如果在房间内，先离开房间
+                    if (AppData.currentRoom) {
+                        // 从房间成员中移除当前用户
+                        AppData.currentRoom.members = AppData.currentRoom.members.filter(member => member.userId !== AppData.currentUser.id);
+                        
+                        // 如果房间为空，删除房间
+                        if (AppData.currentRoom.members.length === 0) {
+                            AppData.rooms = AppData.rooms.filter(room => room.id !== AppData.currentRoom.id);
+                        } else if (AppData.currentUser.id === AppData.currentRoom.ownerId) {
+                            // 如果房主离开，将房主转让给第一个成员
+                            AppData.currentRoom.ownerId = AppData.currentRoom.members[0].userId;
+                            AppData.currentRoom.members[0].role = 'kp';
+                        }
+                        
+                        AppData.saveData();
+                        AppData.currentRoom = null;
+                    }
+                    
+                    AppData.currentCharacter = null;
+                    showSection('welcome-section');
+                });
+            });
+            
+            // 导航按钮
+            document.getElementById('dice-tool-btn').addEventListener('click', () => showSection('dice-section'));
+            document.getElementById('character-tool-btn').addEventListener('click', () => {
+                if (AppData.currentUser) {
+                    showSection('characters-section');
+                    loadCharacters();
+                } else {
+                    showToast('错误', '请先登录', 'error');
+                    showModal('login-modal');
+                }
+            });
+            document.getElementById('room-tool-btn').addEventListener('click', () => {
+                if (AppData.currentUser) {
+                    showSection('rooms-section');
+                    loadRooms();
+                } else {
+                    showToast('错误', '请先登录', 'error');
+                    showModal('login-modal');
+                }
+            });
+            
+            // 登录和注册按钮
+            document.getElementById('login-btn').addEventListener('click', () => showModal('login-modal'));
+            document.getElementById('register-btn').addEventListener('click', () => showModal('register-modal'));
+            
+            // 切换登录/注册
+            document.getElementById('switch-to-register').addEventListener('click', () => {
+                hideModal('login-modal');
+                showModal('register-modal');
+            });
+            document.getElementById('switch-to-login').addEventListener('click', () => {
+                hideModal('register-modal');
+                showModal('login-modal');
+            });
+            
+            // 登录表单提交
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('login-username').value;
+                const password = document.getElementById('login-password').value;
+                const rememberMe = document.getElementById('remember-me').checked;
+                
+                const user = AppData.users.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    if (user.status === 'approved') {
+                        AppData.currentUser = user;
+                        user.lastLogin = new Date().toISOString();
+                        AppData.saveData();
+                        
+                        if (rememberMe) {
+                            localStorage.setItem('cocCurrentUser', JSON.stringify(user));
+                        } else {
+                            localStorage.removeItem('cocCurrentUser');
+                        }
+                        
+                        updateUserInterface();
+                        hideModal('login-modal');
+                        document.getElementById('login-form').reset();
+                        showToast('成功', '登录成功', 'success');
+                    } else if (user.status === 'pending') {
+                        showToast('提示', '您的账号正在审核中，请等待管理员批准', 'info');
+                    } else if (user.status === 'rejected') {
+                        showToast('错误', '您的账号已被拒绝，请联系管理员', 'error');
+                    }
+                } else {
+                    showToast('错误', '用户名或密码错误', 'error');
+                }
+            });
+            
+            // 注册表单提交
+            document.getElementById('register-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('register-username').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('register-confirm-password').value;
+                
+                if (password !== confirmPassword) {
+                    showToast('错误', '两次输入的密码不一致', 'error');
+                    return;
+                }
+                
+                const existingUser = AppData.users.find(u => u.username === username);
+                if (existingUser) {
+                    showToast('错误', '用户名已存在', 'error');
+                    return;
+                }
+                
+                const newUser = {
+                    id: AppData.generateId(),
+                    username,
+                    password, // 实际应用中应该加密存储
+                    role: 'user',
+                    avatar: `https://i.pravatar.cc/150?u=${username}`,
+                    status: 'pending',
+                    createdAt: new Date().toISOString(),
+                    lastLogin: null
+                };
+                
+                AppData.users.push(newUser);
+                AppData.saveData();
+                
+                hideModal('register-modal');
+                document.getElementById('register-form').reset();
+                showToast('成功', '注册成功，请等待管理员审核', 'success');
+            });
+            
+            // 用户菜单
+            document.getElementById('user-menu-button').addEventListener('click', () => {
+                document.getElementById('user-dropdown').classList.toggle('hidden');
+            });
+            
+            // 点击其他地方关闭用户菜单
+            document.addEventListener('click', (e) => {
+                const userMenu = document.getElementById('user-menu-button');
+                const dropdown = document.getElementById('user-dropdown');
+                if (!userMenu.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+            
+            // 退出登录
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                AppData.currentUser = null;
+                AppData.currentCharacter = null;
+                AppData.currentRoom = null;
+                localStorage.removeItem('cocCurrentUser');
+                updateUserInterface();
+                showSection('welcome-section');
+                showToast('成功', '已退出登录', 'success');
+            });
+            
+            // 个人资料链接
+            document.getElementById('profile-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection('profile-section');
+                loadProfileData();
+            });
+            
+            // 角色卡链接
+            document.getElementById('characters-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection('characters-section');
+                loadCharacters();
+            });
+            
+            // 管理面板链接
+            document.getElementById('admin-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection('admin-section');
+                loadUsers();
+                loadAdminAnnouncements();
+            });
+            
+            // 关闭模态框
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.fixed.inset-0.bg-black\\/70').forEach(modal => {
+                        modal.classList.add('hidden');
+                    });
+                });
+            });
+            
+            // 骰子按钮
+            document.querySelectorAll('.dice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const diceType = parseInt(btn.dataset.dice);
+                    rollDice(diceType);
+                });
+            });
+            
+            // 自定义骰子按钮
+            document.getElementById('custom-dice-btn').addEventListener('click', () => {
+                document.getElementById('custom-dice-input').classList.toggle('hidden');
+            });
+            
+            // 投掷自定义骰子
+            document.getElementById('roll-custom-dice').addEventListener('click', () => {
+                const customValue = document.getElementById('custom-dice-value').value.trim();
+                if (customValue) {
+                    const { diceType, modifier } = parseDiceFormula(customValue);
+                    const result = Math.floor(Math.random() * diceType) + 1 + modifier;
+                    
+                    const diceResult = document.getElementById('dice-result');
+                    const diceHistory = document.getElementById('dice-history');
+                    
+                    // 更新结果显示
+                    diceResult.innerHTML = `
+                        <div class="text-6xl font-bold text-primary mb-2">${result}</div>
+                        <div class="text-on-surface-variant">投掷结果: d${diceType}${modifier > 0 ? `+${modifier}` : ''}</div>
+                    `;
+                    
+                    // 添加到历史记录
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'flex justify-between items-center p-2 hover:bg-surface-variant rounded';
+                    historyItem.innerHTML = `
+                        <div>
+                            <span class="font-medium">d${diceType}${modifier > 0 ? `+${modifier}` : ''}</span>
+                            <span class="text-on-surface-variant text-sm ml-2">${new Date().toLocaleTimeString()}</span>
+                        </div>
+                        <span class="font-bold text-primary">${result}</span>
+                    `;
+                    
+                    diceHistory.prepend(historyItem);
+                    
+                    // 保存到全局历史记录
+                    AppData.diceHistory.push({
+                        diceType: `${diceType}${modifier > 0 ? `+${modifier}` : ''}`,
+                        result,
+                        timestamp: new Date().toISOString()
+                    });
+                    
+                    // 限制历史记录数量
+                    if (diceHistory.children.length > 10) {
+                        diceHistory.removeChild(diceHistory.lastChild);
+                    }
+                    
+                    // 保存数据
+                    AppData.saveData();
+                    
+                    document.getElementById('custom-dice-input').classList.add('hidden');
+                    document.getElementById('custom-dice-value').value = '';
+                } else {
+                    showToast('错误', '请输入有效的数值或公式', 'error');
+                }
+            });
+            
+            // 房间骰子按钮
+            document.querySelectorAll('.room-dice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!AppData.currentCharacter && AppData.currentUser.role !== 'admin') {
+                        showToast('错误', '请先选择角色卡', 'error');
+                        return;
+                    }
+                    
+                    const diceType = parseInt(btn.dataset.dice);
+                    rollRoomDice(diceType);
+                });
+            });
+            
+            // 房间自定义骰子按钮
+            document.getElementById('room-custom-dice-btn').addEventListener('click', () => {
+                document.getElementById('room-custom-dice-input').classList.toggle('hidden');
+            });
+            
+            // 确认暗骰结果
+            document.getElementById('confirm-secret-dice').addEventListener('click', () => {
+                document.getElementById('secret-dice-modal').classList.add('hidden');
+            });
+            
+            // 投掷房间自定义骰子
+            document.getElementById('room-roll-custom-dice').addEventListener('click', () => {
+                if (!AppData.currentCharacter && AppData.currentUser.role !== 'admin') {
+                    showToast('错误', '请先选择角色卡', 'error');
+                    return;
+                }
+                
+                const customValue = document.getElementById('room-custom-dice-value').value.trim();
+                if (customValue) {
+                    const { diceType, modifier } = parseDiceFormula(customValue);
+                    const result = Math.floor(Math.random() * diceType) + 1 + modifier;
+                    
+                    // 检查是否开启暗骰模式
+                    const isSecretMode = AppData.currentRoom && AppData.currentRoom.secretDiceMode && AppData.currentUser.role === 'admin';
+                    
+                    if (isSecretMode) {
+                        // 暗骰模式：只显示给KP
+                        const secretDiceModal = document.getElementById('secret-dice-modal');
+                        const secretDiceResult = document.getElementById('secret-dice-result');
+                        secretDiceResult.textContent = result;
+                        secretDiceModal.classList.remove('hidden');
+                        
+                        // 保存到房间骰子记录，标记为暗骰
+                        AppData.currentRoom.diceLogs.push({
+                            userId: AppData.currentUser.id,
+                            characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                            diceType: `${diceType}${modifier > 0 ? `+${modifier}` : ''}`,
+                            result,
+                            timestamp: new Date().toISOString(),
+                            message: '',
+                            isSecret: true
+                        });
+                    } else {
+                        // 正常模式：显示给所有人
+                        // 准备消息内容
+                        let senderName;
+                        let senderRole;
+                        
+                        if (AppData.currentUser.role === 'admin') {
+                            senderName = `KP<span class="text-on-surface-variant text-sm">&lt;${AppData.currentUser.username}&gt;</span>`;
+                            senderRole = 'kp';
+                        } else if (AppData.currentCharacter) {
+                            senderName = `${AppData.currentCharacter.name}<span class="text-on-surface-variant text-sm">&lt;${AppData.currentUser.username}&gt;</span>`;
+                            senderRole = 'player';
+                        } else {
+                            senderName = AppData.currentUser.username;
+                            senderRole = 'player';
+                        }
+                        
+                        // 创建消息元素
+                        const messageDiv = document.createElement('div');
+                        messageDiv.className = `p-3 rounded ${senderRole === 'kp' ? 'bg-surface-variant/50' : 'bg-surface-variant/30'}`;
+                        
+                        // 添加消息内容
+                        messageDiv.innerHTML = `
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold ${senderRole === 'kp' ? 'text-secondary' : 'text-primary'}">${senderName}</span>
+                                <span class="text-on-surface-variant text-xs">${new Date().toLocaleTimeString()}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>投掷了 d${diceType}${modifier > 0 ? `+${modifier}` : ''}</span>
+                                <span class="text-2xl font-bold text-primary">${result}</span>
+                            </div>
+                        `;
+                        
+                        // 添加到聊天区域
+                        const roomChat = document.getElementById('room-chat');
+                        roomChat.appendChild(messageDiv);
+                        
+                        // 滚动到底部
+                        roomChat.scrollTop = roomChat.scrollHeight;
+                        
+                        // 保存到房间骰子记录
+                        AppData.currentRoom.diceLogs.push({
+                            userId: AppData.currentUser.id,
+                            characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                            diceType: `${diceType}${modifier > 0 ? `+${modifier}` : ''}`,
+                            result,
+                            timestamp: new Date().toISOString(),
+                            message: ''
+                        });
+                    }
+                    
+                    // 保存数据
+                    AppData.saveData();
+                    
+                    document.getElementById('room-custom-dice-input').classList.add('hidden');
+                    document.getElementById('room-custom-dice-value').value = '';
+                } else {
+                    showToast('错误', '请输入有效的数值或公式', 'error');
+                }
+            });
+            
+            // 创建角色卡按钮
+            document.getElementById('create-character-btn').addEventListener('click', () => {
+                // 重置表单和模态框
+                document.getElementById('create-character-form').reset();
+                resetSkillsToDefault();
+                document.getElementById('character-modal-title').textContent = '创建角色卡';
+                document.querySelector('#create-character-form button[type="submit"]').textContent = '创建角色卡';
+                document.getElementById('modal-character-id-input').value = '';
+                showModal('create-character-modal');
+            });
+            
+            // 添加技能按钮
+            document.getElementById('add-skill').addEventListener('click', () => {
+                const skillsContainer = document.getElementById('skills-container');
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'flex items-center space-x-2';
+                skillDiv.innerHTML = `
+                    <input type="text" class="skill-name bg-surface-variant text-on-surface rounded-md px-3 py-2 flex-grow focus:outline-none focus:ring-2 focus:ring-primary" placeholder="技能名称">
+                    <input type="number" class="skill-value bg-surface-variant text-on-surface rounded-md px-3 py-2 w-20 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="100" placeholder="数值">
+                    <button type="button" class="remove-skill text-error hover:text-error/80">
+                        <i data-lucide="x" class="h-5 w-5"></i>
+                    </button>
+                `;
+                skillsContainer.appendChild(skillDiv);
+                
+                // 重新初始化图标
+                lucide.createIcons();
+                
+                // 绑定删除技能按钮事件
+                skillDiv.querySelector('.remove-skill').addEventListener('click', () => {
+                    skillDiv.remove();
+                });
+            });
+            
+            // 初始技能删除按钮
+            document.querySelector('.remove-skill').addEventListener('click', function() {
+                this.parentElement.remove();
+            });
+            
+            // 随机名称生成功能（完整版）
+            document.getElementById('random-name-btn').addEventListener('click', () => {
+                const randomName = generateRandomName();
+                document.getElementById('modal-character-name').value = randomName;
+            });
+            
+            // 生成多样化的随机角色名称（中、日、西式/克苏鲁）
+            function generateRandomName() {
+                // 中文姓氏
+                const chineseLastNames = ['张', '王', '李', '赵', '陈', '刘', '杨', '黄', '周', '吴', '徐', '孙', '胡', '朱', '高', '林', '何', '郭', '马', '罗', '梁', '宋', '郑', '谢', '韩', '唐', '冯', '于', '董', '萧', '程', '曹', '袁', '邓', '许', '傅', '沈', '曾', '彭', '吕', '苏', '卢', '蒋', '蔡', '贾', '丁', '魏', '薛', '叶', '阎', '余', '潘', '杜', '戴', '夏', '钟', '汪', '田', '任', '姜', '范', '方', '石', '姚', '谭', '廖', '邹', '熊', '金', '陆', '郝', '孔', '白', '崔', '康', '毛', '邱', '秦', '江', '史', '顾', '侯', '邵', '孟', '龙', '万', '段', '漕', '钱', '汤', '尹', '黎', '易', '常', '武', '乔', '贺', '赖', '龚', '文'];
+                // 中文名字
+                const chineseFirstNames = ['伟', '芳', '娜', '秀英', '敏', '静', '丽', '强', '磊', '军', '洋', '勇', '艳', '杰', '娟', '涛', '明', '超', '秀兰', '霞', '平', '刚', '桂', '英', '华', '梅', '雪', '琴', '芳', '燕', '玲', '娜', '彩', '萍', '红', '春', '兰', '玉', '秀', '霞', '艳', '瑞', '芬', '玲', '芳', '燕', '洁', '梅', '秀', '兰', '凤', '琴', '英', '华', '金', '美', '娜', '静', '丽', '敏', '敏', '静', '丽', '强', '磊', '军', '洋', '勇', '艳', '杰', '娟', '涛', '明', '超', '秀兰', '霞', '平', '刚', '桂', '英', '华', '梅', '雪', '琴', '芳', '燕', '玲', '娜', '彩', '萍', '红', '春', '兰', '玉', '秀', '霞', '艳', '瑞', '芬', '玲', '芳', '燕', '洁', '梅', '秀', '兰', '凤', '琴', '英', '华', '金', '美', '娜', '静', '丽', '敏'];
+                // 日文姓氏
+                const japaneseLastNames = ['佐藤', '铃木', '高桥', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤', '吉田', '山田', '佐々木', '山口', '松本', '井上', '木村', '林', '清水', '山崎', '中岛', '池田', '阿部', '桥本', '山下', '森', '石川', '前田', '小川', '藤田', '冈田', '后藤', '长谷川', '石井', '村上', '近藤', '坂本', '远藤', '青木', '藤井', '西村', '福田', '太田', '三浦', '藤原', '冈本', '松田', '中川', '中野', '原田', '小野', '田村', '竹内', '金子', '和田', '中山', '石田', '上田', '森田', '小岛', '柴田', '原', '渡辺', '坂井', '竹中'];
+                // 日文名字
+                const japaneseFirstNames = ['浩', '太朗', '健太', '翔太', '大辅', '俊介', '隆', '阳太', '光', '一朗', '阳', '翔', '智也', '正树', '直树', '宏', '诚', '康太', '健一', '洋介', '修平', '贵志', '达也', '拓哉', '裕太', '明', '亮', '晃', '琢磨', '和也', '春树', '翔太', '大辉', '龙', '隆太', '骏', '阳一', '健太', '太一', '勇太', '智明', '正人', '雅人', '阳介', '健太', '翔太', '大辅', '俊介', '隆', '阳太', '光', '一朗', '阳', '翔', '智也', '正树', '直树', '宏', '诚', '康太', '健一', '洋介', '修平', '贵志', '达也', '拓哉', '裕太', '明', '亮', '晃', '琢磨', '和也', '春树', '翔太', '大辉', '龙', '隆太', '骏', '阳一', '健太', '太一', '勇太', '智明', '正人', '雅人', '阳介'];
+                // 西式名字前缀
+                const firstNamePrefixes = ['亚', '阿', '埃', '伊', '欧', '乌', '瑟', '赛', '莱', '凡', '诺', '德', '克', '修', '拉', '哈', '尼', '奥', '特', '威'];
+                const firstNameMiddles = ['尔', '文', '森', '特', '里', '安', '东', '尼', '克', '斯', '姆', '尔', '格', '特', '兰', '德', '弗', '洛', '伊', '卡'];
+                const firstNameSuffixes = ['斯', '特', '德', '尔', '森', '特', '里', '安', '尼', '克', '姆', '格', '兰', '德', '弗', '洛', '伊', '卡', '斯', '特'];
+                const lastNamePrefixes = ['冯', '德', '范', '圣', '麦克', '奥', '戴', '麦', '康', '弗', '克', '斯', '威', '哈', '尼', '奥', '特', '威', '修', '拉'];
+                const lastNameRoots = ['里', '文', '森', '特', '尔', '安', '东', '尼', '克', '斯', '姆', '尔', '格', '特', '兰', '德', '弗', '洛', '伊', '卡'];
+                const lastNameSuffixes = ['森', '特', '里', '安', '尼', '克', '姆', '尔', '格', '特', '兰', '德', '弗', '洛', '伊', '卡', '斯', '特', '德', '尔'];
+                // 克苏鲁神话名字
+                const cthulhuNames = ['克苏鲁', '阿撒托斯', '犹格索托斯', '奈亚拉托提普', '伊德海拉', '莎布尼古拉丝', '犹格索托斯', '奈亚拉托提普', '伊德海拉', '莎布尼古拉丝'];
+                
+                // 随机选择名字类型：1/3 中文，1/3 日文，1/3 西式/克苏鲁
+                const nameType = Math.floor(Math.random() * 3);
+                
+                switch (nameType) {
+                    case 0:
+                        // 中文名
+                        const chineseLastName = chineseLastNames[Math.floor(Math.random() * chineseLastNames.length)];
+                        const chineseFirstName = chineseFirstNames[Math.floor(Math.random() * chineseFirstNames.length)];
+                        // 70% 概率双字名，30% 概率单字名
+                        return Math.random() < 0.7 ? `${chineseLastName}${chineseFirstName}` : `${chineseLastName}${chineseFirstName.charAt(0)}`;
+                        
+                    case 1:
+                        // 日文名
+                        const japaneseLastName = japaneseLastNames[Math.floor(Math.random() * japaneseLastNames.length)];
+                        const japaneseFirstName = japaneseFirstNames[Math.floor(Math.random() * japaneseFirstNames.length)];
+                        return `${japaneseLastName}${japaneseFirstName}`;
+                        
+                    case 2:
+                        // 西式或克苏鲁风格名字
+                        if (Math.random() > 0.5) {
+                            // 西式名字
+                            const firstName = firstNamePrefixes[Math.floor(Math.random() * firstNamePrefixes.length)] + 
+                                            firstNameMiddles[Math.floor(Math.random() * firstNameMiddles.length)] + 
+                                            firstNameSuffixes[Math.floor(Math.random() * firstNameSuffixes.length)];
+                            const lastName = lastNamePrefixes[Math.floor(Math.random() * lastNamePrefixes.length)] + 
+                                            lastNameRoots[Math.floor(Math.random() * lastNameRoots.length)] + 
+                                            lastNameSuffixes[Math.floor(Math.random() * lastNameSuffixes.length)];
+                            return `${firstName}·${lastName}`;
+                        } else {
+                            // 克苏鲁风格名字
+                            const cthulhuName = cthulhuNames[Math.floor(Math.random() * cthulhuNames.length)];
+                            const firstName = firstNamePrefixes[Math.floor(Math.random() * firstNamePrefixes.length)] + 
+                                            firstNameMiddles[Math.floor(Math.random() * firstNameMiddles.length)];
+                            
+                            // 组合克苏鲁风格的名字
+                            if (Math.random() < 0.5) {
+                                return `${firstName}·${cthulhuName}`;
+                            } else {
+                                return `${cthulhuName}的${firstName}`;
+                            }
+                        }
+                }
+            }
+            
+            // 重置技能列表到初始状态
+            function resetSkillsToDefault() {
+                const skillsContainer = document.getElementById('skills-container');
+                skillsContainer.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <input type="text" class="skill-name bg-surface-variant text-on-surface rounded-md px-3 py-2 flex-grow focus:outline-none focus:ring-2 focus:ring-primary" placeholder="技能名称">
+                        <input type="number" class="skill-value bg-surface-variant text-on-surface rounded-md px-3 py-2 w-20 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="100" placeholder="数值">
+                        <button type="button" class="remove-skill text-error hover:text-error/80">
+                            <i data-lucide="x" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                `;
+                // 重新绑定删除按钮事件
+                document.querySelector('.remove-skill').addEventListener('click', function() {
+                    this.parentElement.remove();
+                });
+            }
+            
+            // 保存角色卡表单提交（已修改 ID 并优化验证）
+            document.getElementById('create-character-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                try {
+                    // 获取表单数据（使用新的 modal- 前缀 ID）
+                    const characterId = document.getElementById('modal-character-id-input').value;
+                    const name = document.getElementById('modal-character-name').value.trim();
+                    const ageInput = document.getElementById('modal-character-age');
+                    const gender = document.getElementById('modal-character-gender').value;
+                    const occupation = document.getElementById('modal-character-occupation').value.trim();
+                    
+                    // 年龄处理
+                    const age = parseInt(ageInput.value, 10);
+                    if (isNaN(age) || age < 1 || age > 150) {
+                        showToast('错误', '年龄必须是1-150之间的数字', 'error');
+                        return;
+                    }
+                    
+                    // 获取属性输入框
+                    const strengthInput = document.getElementById('modal-character-strength');
+                    const dexterityInput = document.getElementById('modal-character-dexterity');
+                    const intelligenceInput = document.getElementById('modal-character-intelligence');
+                    const constitutionInput = document.getElementById('modal-character-constitution');
+                    const appearanceInput = document.getElementById('modal-character-appearance');
+                    const educationInput = document.getElementById('modal-character-education');
+                    const sizeInput = document.getElementById('modal-character-size');
+                    const luckInput = document.getElementById('modal-character-luck');
+                    
+                    // 辅助函数：解析属性值
+                    function parseAttribute(input, fieldName) {
+                        if (!input) return { valid: false, message: `未找到${fieldName}输入框` };
+                        const raw = input.value.trim();
+                        if (raw === '') return { valid: false, message: `${fieldName}不能为空` };
+                        const num = Number(raw);
+                        if (isNaN(num)) return { valid: false, message: `${fieldName}必须为数字` };
+                        if (num < 1 || num > 100) return { valid: false, message: `${fieldName}必须在1-100之间` };
+                        return { valid: true, value: num };
+                    }
+                    
+                    // 解析所有属性
+                    const attrResults = [
+                        { name: '力量', input: strengthInput },
+                        { name: '敏捷', input: dexterityInput },
+                        { name: '智力', input: intelligenceInput },
+                        { name: '体质', input: constitutionInput },
+                        { name: '外貌', input: appearanceInput },
+                        { name: '教育', input: educationInput },
+                        { name: '体型', input: sizeInput },
+                        { name: '幸运', input: luckInput }
+                    ].map(item => ({ ...item, result: parseAttribute(item.input, item.name) }));
+                    
+                    // 检查是否有错误
+                    const errors = attrResults.filter(r => !r.result.valid);
+                    if (errors.length > 0) {
+                        showToast('错误', errors[0].result.message, 'error');
+                        return;
+                    }
+                    
+                    // 提取有效数值
+                    const [strength, dexterity, intelligence, constitution, appearance, education, size, luck] = 
+                        attrResults.map(r => r.result.value);
+                    
+                    // 收集技能数据
+                    const skillInputs = document.querySelectorAll('#skills-container > div');
+                    const skills = [];
+                    for (let input of skillInputs) {
+                        const skillName = input.querySelector('.skill-name').value.trim();
+                        const skillValue = parseInt(input.querySelector('.skill-value').value, 10);
+                        if (skillName && !isNaN(skillValue) && skillValue >= 1 && skillValue <= 100) {
+                            skills.push({ name: skillName, value: skillValue });
+                        }
+                    }
+                    
+                    // 构建角色数据
+                    const characterData = {
+                        name,
+                        attributes: {
+                            strength, dexterity, intelligence, constitution,
+                            appearance, education, size, luck,
+                            age, gender, occupation
+                        },
+                        skills,
+                        updatedAt: new Date().toISOString()
+                    };
+                    
+                    console.log('最终角色数据:', characterData);
+                    
+                    // 处理头像和保存
+                    const processCharacter = (avatarUrl) => {
+                        if (characterId) {
+                            // 更新现有角色卡
+                            const characterIndex = AppData.characters.findIndex(c => c.id === characterId);
+                            if (characterIndex !== -1) {
+                                const existingCharacter = AppData.characters[characterIndex];
+                                const updatedCharacter = {
+                                    ...existingCharacter,
+                                    ...characterData,
+                                    avatar: avatarUrl
+                                };
+                                AppData.characters[characterIndex] = updatedCharacter;
+                                showToast('成功', '角色卡更新成功', 'success');
+                            }
+                        } else {
+                            // 检查角色名称是否重复
+                            const nameExists = AppData.characters.some(char => 
+                                char.userId === AppData.currentUser.id && 
+                                char.name === name
+                            );
+                            
+                            if (nameExists) {
+                                showToast('错误', '该角色名称已存在', 'error');
+                                return;
+                            }
+                            
+                            // 创建新角色卡
+                            const newCharacter = {
+                                id: AppData.generateId(),
+                                userId: AppData.currentUser.id,
+                                ...characterData,
+                                avatar: avatarUrl,
+                                createdAt: new Date().toISOString()
+                            };
+                            AppData.characters.push(newCharacter);
+                            showToast('成功', '角色卡创建成功', 'success');
+                        }
+                        
+                        // 保存数据并刷新界面
+                        AppData.saveData();
+                        loadCharacters();
+                        
+                        // 重置表单和模态框
+                        hideModal('create-character-modal');
+                        document.getElementById('create-character-form').reset();
+                        resetSkillsToDefault();
+                        lucide.createIcons();
+                    };
+                    
+                    // 使用默认头像
+                    const defaultAvatar = `https://i.pravatar.cc/150?u=${encodeURIComponent(name)}`;
+                    processCharacter(defaultAvatar);
+                } catch (error) {
+                    console.error('保存角色卡时出错:', error);
+                    showToast('错误', '保存角色卡时发生错误', 'error');
+                }
+            });
+
+            // 创建房间按钮
+            document.getElementById('create-room-btn').addEventListener('click', () => {
+                const characterSelect = document.getElementById('room-character-select');
+                characterSelect.innerHTML = '';
+                
+                const userCharacters = AppData.characters.filter(char => char.userId === AppData.currentUser.id);
+                
+                if (userCharacters.length === 0) {
+                    characterSelect.innerHTML = '<option value="">请先创建角色卡</option>';
+                    showToast('错误', '请先创建角色卡', 'error');
+                    return;
+                }
+                
+                userCharacters.forEach(char => {
+                    const option = document.createElement('option');
+                    option.value = char.id;
+                    option.textContent = char.name;
+                    characterSelect.appendChild(option);
+                });
+                
+                showModal('create-room-modal');
+            });
+            
+            // 创建房间表单提交
+            document.getElementById('create-room-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('room-name').value;
+                const announcement = document.getElementById('room-announcement-input').value;
+                const characterId = document.getElementById('room-character-select').value;
+                
+                const newRoom = {
+                    id: AppData.generateId(),
+                    name,
+                    description: '',
+                    announcement,
+                    ownerId: AppData.currentUser.id,
+                    status: 'active',
+                    members: [
+                        { userId: AppData.currentUser.id, characterId, role: 'kp' }
+                    ],
+                    diceLogs: [],
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                AppData.rooms.push(newRoom);
+                AppData.saveData();
+                
+                hideModal('create-room-modal');
+                document.getElementById('create-room-form').reset();
+                
+                showToast('成功', '房间创建成功', 'success');
+                loadRooms();
+            });
+            
+            // 房间设置按钮
+            document.getElementById('room-settings-btn').addEventListener('click', () => {
+                if (!AppData.currentRoom) return;
+                
+                const roomNameInput = document.getElementById('room-name-edit');
+                const roomAnnouncementInput = document.getElementById('room-announcement-edit');
+                
+                roomNameInput.value = AppData.currentRoom.name;
+                roomAnnouncementInput.value = AppData.currentRoom.announcement;
+                
+                showModal('room-settings-modal');
+            });
+            
+            // 房间设置表单提交
+            document.getElementById('room-settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (!AppData.currentRoom) return;
+                
+                const name = document.getElementById('room-name-edit').value;
+                const announcement = document.getElementById('room-announcement-edit').value;
+                
+                AppData.currentRoom.name = name;
+                AppData.currentRoom.announcement = announcement;
+                AppData.currentRoom.updatedAt = new Date().toISOString();
+                
+                AppData.saveData();
+                
+                // 更新界面
+                document.getElementById('room-name-header').innerHTML = `
+                    <i data-lucide="users" class="h-6 w-6 mr-2 text-primary"></i>
+                    ${name}
+                `;
+                document.getElementById('room-announcement').innerHTML = `<p>${announcement}</p>`;
+                
+                lucide.createIcons();
+                
+                hideModal('room-settings-modal');
+                showToast('成功', '房间设置已更新', 'success');
+            });
+            
+            // 离开房间按钮
+            document.getElementById('leave-room-btn').addEventListener('click', () => {
+                if (!AppData.currentRoom) return;
+                
+                // 从房间成员中移除当前用户
+                AppData.currentRoom.members = AppData.currentRoom.members.filter(member => member.userId !== AppData.currentUser.id);
+                
+                // 如果房间为空，删除房间
+                if (AppData.currentRoom.members.length === 0) {
+                    AppData.rooms = AppData.rooms.filter(room => room.id !== AppData.currentRoom.id);
+                } else if (AppData.currentUser.id === AppData.currentRoom.ownerId) {
+                    // 如果房主离开，将房主转让给第一个成员
+                    AppData.currentRoom.ownerId = AppData.currentRoom.members[0].userId;
+                    AppData.currentRoom.members[0].role = 'kp';
+                }
+                
+                AppData.saveData();
+                
+                AppData.currentRoom = null;
+                AppData.currentCharacter = null;
+                
+                showSection('rooms-section');
+                loadRooms();
+                showToast('成功', '已离开房间', 'success');
+            });
+            
+            // 发送聊天消息
+            document.getElementById('room-send-message').addEventListener('click', () => {
+                sendRoomMessage();
+            });
+            
+            // 回车发送聊天消息
+            document.getElementById('room-chat-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendRoomMessage();
+                }
+            });
+            
+            // 刷新公告
+            document.getElementById('refresh-announcements').addEventListener('click', () => {
+                loadAnnouncements();
+            });
+            
+            // 创建公告按钮
+            document.getElementById('create-announcement-btn').addEventListener('click', () => {
+                showModal('create-announcement-modal');
+            });
+            
+            // 创建公告表单提交
+            document.getElementById('create-announcement-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const title = document.getElementById('announcement-title').value;
+                const content = document.getElementById('announcement-content').value;
+                
+                const newAnnouncement = {
+                    id: AppData.generateId(),
+                    title,
+                    content,
+                    authorId: AppData.currentUser.id,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    isActive: true
+                };
+                
+                AppData.announcements.push(newAnnouncement);
+                AppData.saveData();
+                
+                hideModal('create-announcement-modal');
+                document.getElementById('create-announcement-form').reset();
+                
+                showToast('成功', '公告创建成功', 'success');
+                loadAdminAnnouncements();
+                loadAnnouncements();
+            });
+            
+            // 创建用户按钮
+            document.getElementById('create-user-btn').addEventListener('click', () => {
+                showModal('create-user-modal');
+            });
+            
+            // 创建用户表单提交
+            document.getElementById('create-user-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const username = document.getElementById('create-username').value;
+                const password = document.getElementById('create-password').value;
+                const role = document.getElementById('create-role').value;
+                const status = document.getElementById('create-status').value;
+                
+                const existingUser = AppData.users.find(u => u.username === username);
+                if (existingUser) {
+                    showToast('错误', '用户名已存在', 'error');
+                    return;
+                }
+                
+                const newUser = {
+                    id: AppData.generateId(),
+                    username,
+                    password, // 实际应用中应该加密存储
+                    role,
+                    avatar: `https://i.pravatar.cc/150?u=${username}`,
+                    status,
+                    createdAt: new Date().toISOString(),
+                    lastLogin: status === 'approved' ? new Date().toISOString() : null
+                };
+                
+                AppData.users.push(newUser);
+                AppData.saveData();
+                
+                hideModal('create-user-modal');
+                document.getElementById('create-user-form').reset();
+                
+                showToast('成功', '用户创建成功', 'success');
+                loadUsers();
+            });
+            
+            // 关闭通知
+            document.getElementById('close-toast').addEventListener('click', () => {
+                hideToast();
+            });
+            
+            // 导出聊天记录
+            document.getElementById('export-chat-btn').addEventListener('click', () => {
+                exportChatLogs();
+            });
+            
+            // 修改头像按钮
+            document.getElementById('change-avatar-btn').addEventListener('click', () => {
+                showModal('change-avatar-modal');
+            });
+            
+            // 修改头像表单提交
+            document.getElementById('change-avatar-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const avatarFile = document.getElementById('avatar-file').files[0];
+                
+                if (avatarFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const avatarUrl = event.target.result;
+                        AppData.currentUser.avatar = avatarUrl;
+                        AppData.saveData();
+                        
+                        document.getElementById('user-avatar').src = avatarUrl;
+                        document.getElementById('profile-avatar').src = avatarUrl;
+                        
+                        hideModal('change-avatar-modal');
+                        document.getElementById('change-avatar-form').reset();
+                        showToast('成功', '头像修改成功', 'success');
+                    };
+                    reader.readAsDataURL(avatarFile);
+                } else {
+                    showToast('错误', '请选择要上传的图片', 'error');
+                }
+            });
+            
+            // 修改密码按钮
+            document.getElementById('change-password-btn').addEventListener('click', () => {
+                showModal('change-password-modal');
+            });
+            
+            // 修改密码表单提交
+            document.getElementById('change-password-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                if (currentPassword !== AppData.currentUser.password) {
+                    showToast('错误', '当前密码错误', 'error');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    showToast('错误', '两次输入的新密码不一致', 'error');
+                    return;
+                }
+                
+                AppData.currentUser.password = newPassword;
+                AppData.saveData();
+                
+                hideModal('change-password-modal');
+                document.getElementById('change-password-form').reset();
+                showToast('成功', '密码修改成功', 'success');
+            });
+            
+            // 编辑履历按钮
+            document.getElementById('edit-biography-btn').addEventListener('click', () => {
+                const biographyContent = document.getElementById('biography-content');
+                biographyContent.value = AppData.currentUser.biography || '';
+                showModal('edit-biography-modal');
+            });
+            
+            // 编辑履历表单提交
+            document.getElementById('edit-biography-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const biography = document.getElementById('biography-content').value.trim();
+                
+                AppData.currentUser.biography = biography;
+                AppData.saveData();
+                
+                document.getElementById('profile-biography').textContent = biography || '暂无履历';
+                
+                hideModal('edit-biography-modal');
+                document.getElementById('edit-biography-form').reset();
+                showToast('成功', '履历修改成功', 'success');
+            });
+            
+            // 编辑角色卡时填充表单（在 loadCharacters 中实现）
+        }
+        
+        // 显示指定部分
+        function showSection(sectionId) {
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+        
+        // 显示模态框
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        
+        // 隐藏模态框
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+        
+        // 更新用户界面
+        function updateUserInterface() {
+            const authButtons = document.getElementById('auth-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const userName = document.getElementById('user-name');
+            const userAvatar = document.getElementById('user-avatar');
+            const adminLink = document.getElementById('admin-link');
+            
+            if (AppData.currentUser) {
+                authButtons.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                userName.textContent = AppData.currentUser.username;
+                userAvatar.src = AppData.currentUser.avatar;
+                
+                if (AppData.currentUser.role === 'admin') {
+                    adminLink.classList.remove('hidden');
+                } else {
+                    adminLink.classList.add('hidden');
+                }
+            } else {
+                authButtons.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+                adminLink.classList.add('hidden');
+            }
+        }
+        
+        // 解析骰子公式
+        function parseDiceFormula(formula) {
+            if (/^\d+$/.test(formula)) {
+                return { diceType: parseInt(formula), modifier: 0 };
+            }
+            const match = formula.match(/^(\d+)\+(\d+)$/);
+            if (match) {
+                return { diceType: parseInt(match[1]), modifier: parseInt(match[2]) };
+            }
+            return { diceType: 100, modifier: 0 };
+        }
+
+        // 投掷骰子
+        function rollDice(diceType) {
+            const diceResult = document.getElementById('dice-result');
+            const diceHistory = document.getElementById('dice-history');
+            const diceBtn = document.querySelector(`.dice-btn[data-dice="${diceType}"]`) || document.getElementById('custom-dice-btn');
+            diceBtn.classList.add('animate-dice-roll');
+            setTimeout(() => {
+                const result = Math.floor(Math.random() * diceType) + 1;
+                diceResult.innerHTML = `
+                    <div class="text-6xl font-bold text-primary mb-2">${result}</div>
+                    <div class="text-on-surface-variant">投掷结果: d${diceType}</div>
+                `;
+                const historyItem = document.createElement('div');
+                historyItem.className = 'flex justify-between items-center p-2 hover:bg-surface-variant rounded';
+                historyItem.innerHTML = `
+                    <div>
+                        <span class="font-medium">d${diceType}</span>
+                        <span class="text-on-surface-variant text-sm ml-2">${new Date().toLocaleTimeString()}</span>
+                    </div>
+                    <span class="font-bold text-primary">${result}</span>
+                `;
+                diceHistory.prepend(historyItem);
+                AppData.diceHistory.push({ diceType, result, timestamp: new Date().toISOString() });
+                if (diceHistory.children.length > 10) {
+                    diceHistory.removeChild(diceHistory.lastChild);
+                }
+                AppData.saveData();
+                diceBtn.classList.remove('animate-dice-roll');
+            }, 1000);
+        }
+        
+        // 投掷房间骰子
+        function rollRoomDice(diceType, skillCheck = null) {
+            const roomChat = document.getElementById('room-chat');
+            if (!AppData.currentRoom) return;
+            const diceBtn = document.querySelector(`.room-dice-btn[data-dice="${diceType}"]`) || document.getElementById('room-custom-dice-btn');
+            if (diceBtn) diceBtn.classList.add('animate-dice-roll');
+            setTimeout(() => {
+                const result = Math.floor(Math.random() * diceType) + 1;
+                const isSecretMode = AppData.currentRoom && AppData.currentRoom.secretDiceMode && AppData.currentUser.role === 'admin';
+                
+                if (isSecretMode) {
+                    const secretDiceModal = document.getElementById('secret-dice-modal');
+                    const secretDiceResult = document.getElementById('secret-dice-result');
+                    secretDiceResult.textContent = result;
+                    secretDiceModal.classList.remove('hidden');
+                    AppData.currentRoom.diceLogs.push({
+                        userId: AppData.currentUser.id,
+                        characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                        diceType,
+                        result,
+                        timestamp: new Date().toISOString(),
+                        message: skillCheck ? `进行 ${skillCheck.name} 检定 (${skillCheck.value})` : '',
+                        skillCheck: skillCheck ? {
+                            success: result <= skillCheck.value,
+                            level: getSuccessLevel(result, skillCheck.value)
+                        } : null,
+                        isSecret: true
+                    });
+                } else {
+                    let senderName, senderRole;
+                    if (AppData.currentUser.role === 'admin') {
+                        senderName = `KP<span class="text-on-surface-variant text-sm">&lt;${AppData.currentUser.username}&gt;</span>`;
+                        senderRole = 'kp';
+                    } else if (AppData.currentCharacter) {
+                        senderName = `${AppData.currentCharacter.name}<span class="text-on-surface-variant text-sm">&lt;${AppData.currentUser.username}&gt;</span>`;
+                        senderRole = 'player';
+                    } else {
+                        senderName = AppData.currentUser.username;
+                        senderRole = 'player';
+                    }
+                    
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `p-3 rounded ${senderRole === 'kp' ? 'bg-surface-variant/50' : 'bg-surface-variant/30'}`;
+                    let messageContent = `
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold ${senderRole === 'kp' ? 'text-secondary' : 'text-primary'}">${senderName}</span>
+                            <span class="text-on-surface-variant text-xs">${new Date().toLocaleTimeString()}</span>
+                        </div>
+                    `;
+                    
+                    if (skillCheck) {
+                        const success = result <= skillCheck.value;
+                        const level = getSuccessLevel(result, skillCheck.value);
+                        messageContent += `
+                            <div class="flex items-center justify-between">
+                                <span>进行 ${skillCheck.name} 检定 (${skillCheck.value})</span>
+                                <span class="text-2xl font-bold text-primary">${result}</span>
+                            </div>
+                            <div class="mt-1 text-sm ${success ? 'text-green-400' : 'text-red-400'}">
+                                ${success ? '检定成功' : '检定失败'} ${level ? `(${level})` : ''}
+                            </div>
+                        `;
+                        AppData.currentRoom.diceLogs.push({
+                            userId: AppData.currentUser.id,
+                            characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                            diceType,
+                            result,
+                            timestamp: new Date().toISOString(),
+                            message: `进行 ${skillCheck.name} 检定 (${skillCheck.value})`,
+                            skillCheck: { success, level }
+                        });
+                    } else {
+                        messageContent += `
+                            <div class="flex items-center justify-between">
+                                <span>投掷了 d${diceType}</span>
+                                <span class="text-2xl font-bold text-primary">${result}</span>
+                            </div>
+                        `;
+                        AppData.currentRoom.diceLogs.push({
+                            userId: AppData.currentUser.id,
+                            characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                            diceType,
+                            result,
+                            timestamp: new Date().toISOString(),
+                            message: ''
+                        });
+                    }
+                    
+                    messageDiv.innerHTML = messageContent;
+                    roomChat.appendChild(messageDiv);
+                    roomChat.scrollTop = roomChat.scrollHeight;
+                }
+                
+                AppData.saveData();
+                if (diceBtn) diceBtn.classList.remove('animate-dice-roll');
+            }, 1000);
+        }
+        
+        // 发送房间消息
+        function sendRoomMessage() {
+            const roomChatInput = document.getElementById('room-chat-input');
+            const roomChat = document.getElementById('room-chat');
+            if (!AppData.currentRoom) return;
+            const message = roomChatInput.value.trim();
+            if (!message) return;
+            
+            let senderName, senderRole;
+            if (AppData.currentUser.role === 'admin') {
+                senderName = `KP<span class="text-on-surface-variant text-sm">&lt;${AppData.currentUser.username}&gt;</span>`;
+                senderRole = 'kp';
+            } else if (AppData.currentCharacter) {
+                senderName = `${AppData.currentCharacter.name}<span class="text-on-surface-variant text-sm">&lt;${AppData.currentUser.username}&gt;</span>`;
+                senderRole = 'player';
+            } else {
+                senderName = AppData.currentUser.username;
+                senderRole = 'player';
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `p-3 rounded ${senderRole === 'kp' ? 'bg-surface-variant/50' : 'bg-surface-variant/30'}`;
+            messageDiv.innerHTML = `
+                <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold ${senderRole === 'kp' ? 'text-secondary' : 'text-primary'}">${senderName}</span>
+                    <span class="text-on-surface-variant text-xs">${new Date().toLocaleTimeString()}</span>
+                </div>
+                <div>${message}</div>
+            `;
+            roomChat.appendChild(messageDiv);
+            roomChatInput.value = '';
+            roomChat.scrollTop = roomChat.scrollHeight;
+            
+            AppData.currentRoom.diceLogs.push({
+                userId: AppData.currentUser.id,
+                characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                diceType: null,
+                result: null,
+                timestamp: new Date().toISOString(),
+                message
+            });
+            AppData.saveData();
+        }
+        
+        // 加载公告
+        function loadAnnouncements() {
+            const announcementsContainer = document.getElementById('announcements-container');
+            announcementsContainer.innerHTML = '';
+            const activeAnnouncements = AppData.announcements.filter(ann => ann.isActive);
+            if (activeAnnouncements.length === 0) {
+                announcementsContainer.innerHTML = '<div class="text-center text-on-surface-variant py-4">暂无公告</div>';
+                return;
+            }
+            activeAnnouncements.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            activeAnnouncements.forEach(ann => {
+                const announcementDiv = document.createElement('div');
+                announcementDiv.className = 'p-3 hover:bg-surface-variant rounded transition-all';
+                const author = AppData.users.find(user => user.id === ann.authorId);
+                announcementDiv.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <h4 class="font-bold text-primary">${ann.title}</h4>
+                        <span class="text-on-surface-variant text-xs">${new Date(ann.createdAt).toLocaleDateString()}</span>
+                    </div>
+                    <p class="text-on-surface-variant">${ann.content}</p>
+                    <div class="text-right text-xs text-on-surface-variant mt-1">
+                        发布者: ${author ? author.username : '未知'}
+                    </div>
+                `;
+                announcementsContainer.appendChild(announcementDiv);
+            });
+        }
+        
+        // 加载管理员公告
+        function loadAdminAnnouncements() {
+            const adminAnnouncements = document.getElementById('admin-announcements');
+            adminAnnouncements.innerHTML = '';
+            if (AppData.announcements.length === 0) {
+                adminAnnouncements.innerHTML = '<div class="text-center text-on-surface-variant py-4">暂无公告</div>';
+                return;
+            }
+            AppData.announcements.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            AppData.announcements.forEach(ann => {
+                const announcementDiv = document.createElement('div');
+                announcementDiv.className = 'p-3 hover:bg-surface-variant rounded transition-all';
+                const author = AppData.users.find(user => user.id === ann.authorId);
+                announcementDiv.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <h4 class="font-bold text-primary">${ann.title}</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs px-2 py-0.5 rounded ${ann.isActive ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">${ann.isActive ? '活跃' : '已禁用'}</span>
+                            <div class="flex space-x-1">
+                                <button class="edit-announcement text-on-surface-variant hover:text-primary" data-id="${ann.id}">
+                                    <i data-lucide="edit" class="h-4 w-4"></i>
+                                </button>
+                                <button class="toggle-announcement text-on-surface-variant hover:text-primary" data-id="${ann.id}">
+                                    <i data-lucide="${ann.isActive ? 'eye-off' : 'eye'}" class="h-4 w-4"></i>
+                                </button>
+                                <button class="delete-announcement text-on-surface-variant hover:text-error" data-id="${ann.id}">
+                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-on-surface-variant">${ann.content}</p>
+                    <div class="text-right text-xs text-on-surface-variant mt-1">
+                        发布者: ${author ? author.username : '未知'} | ${new Date(ann.createdAt).toLocaleDateString()}
+                    </div>
+                `;
+                adminAnnouncements.appendChild(announcementDiv);
+            });
+            lucide.createIcons();
+            // 绑定编辑、切换、删除公告事件（略，与之前相同）
+            document.querySelectorAll('.edit-announcement').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const annId = btn.dataset.id;
+                    const announcement = AppData.announcements.find(ann => ann.id === annId);
+                    if (announcement) {
+                        showToast('提示', '编辑公告功能正在开发中', 'info');
+                    }
+                });
+            });
+            document.querySelectorAll('.toggle-announcement').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const annId = btn.dataset.id;
+                    const announcement = AppData.announcements.find(ann => ann.id === annId);
+                    if (announcement) {
+                        announcement.isActive = !announcement.isActive;
+                        announcement.updatedAt = new Date().toISOString();
+                        AppData.saveData();
+                        loadAdminAnnouncements();
+                        loadAnnouncements();
+                        showToast('成功', `公告已${announcement.isActive ? '启用' : '禁用'}`, 'success');
+                    }
+                });
+            });
+            document.querySelectorAll('.delete-announcement').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const annId = btn.dataset.id;
+                    if (confirm('确定要删除这条公告吗？')) {
+                        AppData.announcements = AppData.announcements.filter(ann => ann.id !== annId);
+                        AppData.saveData();
+                        loadAdminAnnouncements();
+                        loadAnnouncements();
+                        showToast('成功', '公告已删除', 'success');
+                    }
+                });
+            });
+        }
+        
+        // 加载角色卡（已修改编辑填充时的ID引用）
+        function loadCharacters() {
+            const charactersContainer = document.getElementById('characters-container');
+            charactersContainer.innerHTML = '';
+            const userCharacters = AppData.characters.filter(char => char.userId === AppData.currentUser.id);
+            
+            if (userCharacters.length === 0) {
+                charactersContainer.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i data-lucide="id-card" class="h-12 w-12 text-on-surface-variant mx-auto mb-4"></i>
+                        <p class="text-on-surface-variant mb-4">暂无角色卡</p>
+                        <button id="create-first-character" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                            创建第一个角色卡
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                document.getElementById('create-first-character').addEventListener('click', () => {
+                    document.getElementById('create-character-form').reset();
+                    resetSkillsToDefault();
+                    document.getElementById('character-modal-title').textContent = '创建角色卡';
+                    document.querySelector('#create-character-form button[type="submit"]').textContent = '创建角色卡';
+                    document.getElementById('modal-character-id-input').value = '';
+                    showModal('create-character-modal');
+                });
+                return;
+            }
+            
+            userCharacters.forEach(char => {
+                const characterDiv = document.createElement('div');
+                characterDiv.className = 'glass-effect rounded-lg p-6 hover:shadow-lg transition-all';
+                characterDiv.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-semibold">${char.name}</h3>
+                        <div class="flex space-x-1">
+                            <button class="edit-character text-on-surface-variant hover:text-primary" data-id="${char.id}">
+                                <i data-lucide="edit" class="h-4 w-4"></i>
+                            </button>
+                            <button class="delete-character text-on-surface-variant hover:text-error" data-id="${char.id}">
+                                <i data-lucide="trash-2" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span class="text-on-surface-variant">职业</span>
+                            <span>${char.attributes.occupation}</span>
+                        </div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-on-surface-variant">年龄</span>
+                            <span>${char.attributes.age}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-on-surface-variant">性别</span>
+                            <span>${char.attributes.gender === 'male' ? '男' : char.attributes.gender === 'female' ? '女' : '其他'}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-on-surface-variant">力量</span>
+                            <span>${char.attributes.strength}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-on-surface-variant">敏捷</span>
+                            <span>${char.attributes.dexterity}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-on-surface-variant">智力</span>
+                            <span>${char.attributes.intelligence}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-on-surface-variant">体质</span>
+                            <span>${char.attributes.constitution}</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-medium mb-2">技能</h4>
+                        <div class="space-y-1">
+                            ${char.skills.slice(0, 3).map(skill => `
+                                <div class="flex justify-between">
+                                    <span class="text-on-surface-variant">${skill.name}</span>
+                                    <span>${skill.value}</span>
+                                </div>
+                            `).join('')}
+                            ${char.skills.length > 3 ? `<div class="text-center text-xs text-on-surface-variant">还有 ${char.skills.length - 3} 个技能...</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                charactersContainer.appendChild(characterDiv);
+            });
+            
+            lucide.createIcons();
+            
+            // 绑定编辑角色卡按钮事件（已修改为使用 modal- 前缀的ID）
+            document.querySelectorAll('.edit-character').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const charId = this.dataset.id;
+                    const character = AppData.characters.find(c => c.id === charId);
+                    if (!character) return;
+                    
+                    document.getElementById('modal-character-id-input').value = character.id;
+                    document.getElementById('modal-character-name').value = character.name;
+                    document.getElementById('modal-character-age').value = character.attributes.age;
+                    document.getElementById('modal-character-gender').value = character.attributes.gender;
+                    document.getElementById('modal-character-occupation').value = character.attributes.occupation;
+                    document.getElementById('modal-character-strength').value = character.attributes.strength;
+                    document.getElementById('modal-character-dexterity').value = character.attributes.dexterity;
+                    document.getElementById('modal-character-intelligence').value = character.attributes.intelligence;
+                    document.getElementById('modal-character-constitution').value = character.attributes.constitution;
+                    document.getElementById('modal-character-appearance').value = character.attributes.appearance;
+                    document.getElementById('modal-character-education').value = character.attributes.education;
+                    document.getElementById('modal-character-size').value = character.attributes.size;
+                    document.getElementById('modal-character-luck').value = character.attributes.luck;
+                    
+                    const skillsContainer = document.getElementById('skills-container');
+                    skillsContainer.innerHTML = '';
+                    character.skills.forEach(skill => {
+                        const skillDiv = document.createElement('div');
+                        skillDiv.className = 'flex items-center space-x-2';
+                        skillDiv.innerHTML = `
+                            <input type="text" class="skill-name bg-surface-variant text-on-surface rounded-md px-3 py-2 flex-grow focus:outline-none focus:ring-2 focus:ring-primary" placeholder="技能名称" value="${skill.name}">
+                            <input type="number" class="skill-value bg-surface-variant text-on-surface rounded-md px-3 py-2 w-20 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="100" placeholder="数值" value="${skill.value}">
+                            <button type="button" class="remove-skill text-error hover:text-error/80">
+                                <i data-lucide="x" class="h-5 w-5"></i>
+                            </button>
+                        `;
+                        skillsContainer.appendChild(skillDiv);
+                        skillDiv.querySelector('.remove-skill').addEventListener('click', () => skillDiv.remove());
+                    });
+                    
+                    document.getElementById('character-modal-title').textContent = '编辑角色卡';
+                    document.querySelector('#create-character-form button[type="submit"]').textContent = '保存角色卡';
+                    showModal('create-character-modal');
+                    lucide.createIcons();
+                });
+            });
+            
+            // 绑定删除角色卡按钮事件
+            document.querySelectorAll('.delete-character').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const charId = btn.dataset.id;
+                    if (confirm('确定要删除这个角色卡吗？')) {
+                        AppData.characters = AppData.characters.filter(char => char.id !== charId);
+                        if (AppData.currentCharacter && AppData.currentCharacter.id === charId) {
+                            AppData.currentCharacter = null;
+                        }
+                        AppData.saveData();
+                        loadCharacters();
+                        showToast('成功', '角色卡已删除', 'success');
+                    }
+                });
+            });
+        }
+        
+        // 加载房间（修复后的完整版）
+        function loadRooms() {
+            const roomsContainer = document.getElementById('rooms-container');
+            roomsContainer.innerHTML = '';
+            
+            if (AppData.rooms.length === 0) {
+                roomsContainer.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i data-lucide="users" class="h-12 w-12 text-on-surface-variant mx-auto mb-4"></i>
+                        <p class="text-on-surface-variant mb-4">暂无房间</p>
+                        <button id="create-first-room" class="bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect">
+                            创建第一个房间
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                document.getElementById('create-first-room').addEventListener('click', () => {
+                    const characterSelect = document.getElementById('room-character-select');
+                    characterSelect.innerHTML = '';
+                    
+                    const userCharacters = AppData.characters.filter(char => char.userId === AppData.currentUser.id);
+                    if (userCharacters.length === 0) {
+                        characterSelect.innerHTML = '<option value="">请先创建角色卡</option>';
+                        showToast('错误', '请先创建角色卡', 'error');
+                        return;
+                    }
+                    userCharacters.forEach(char => {
+                        const option = document.createElement('option');
+                        option.value = char.id;
+                        option.textContent = char.name;
+                        characterSelect.appendChild(option);
+                    });
+                    showModal('create-room-modal');
+                });
+                return;
+            }
+            
+            AppData.rooms.forEach(room => {
+                const isMember = room.members.some(member => member.userId === AppData.currentUser.id);
+                const roomDiv = document.createElement('div');
+                roomDiv.className = 'glass-effect rounded-lg p-6 hover:shadow-lg transition-all';
+                const owner = AppData.users.find(user => user.id === room.ownerId);
+                const memberCount = room.members.length;
+                roomDiv.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-semibold">${room.name}</h3>
+                        <span class="text-xs px-2 py-0.5 rounded ${room.status === 'active' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">${room.status === 'active' ? '活跃' : '关闭'}</span>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-on-surface-variant mb-2 line-clamp-2">${room.announcement}</p>
+                        <div class="flex justify-between text-sm text-on-surface-variant">
+                            <span>房主: ${owner ? owner.username : '未知'}</span>
+                            <span>${memberCount} 名成员</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        ${isMember ? `
+                            <button class="join-room bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect" data-id="${room.id}">
+                                进入房间
+                            </button>
+                        ` : `
+                            <button class="join-room bg-primary hover:bg-primary/90 text-on-primary px-4 py-2 rounded-md transition-all btn-hover-effect btn-active-effect" data-id="${room.id}">
+                                加入房间
+                            </button>
+                        `}
+                    </div>
+                `;
+                roomsContainer.appendChild(roomDiv);
+            });
+            
+            lucide.createIcons();
+            
+            document.querySelectorAll('.join-room').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const roomId = btn.dataset.id;
+                    const room = AppData.rooms.find(r => r.id === roomId);
+                    if (!room) return;
+                    
+                    const memberInfo = room.members.find(member => member.userId === AppData.currentUser.id);
+                    if (memberInfo) {
+                        AppData.currentRoom = room;
+                        if (memberInfo.characterId) {
+                            const character = AppData.characters.find(char => char.id === memberInfo.characterId);
+                            if (character) {
+                                AppData.currentCharacter = character;
+                            } else {
+                                showToast('错误', '您在房间中的角色卡不存在，请重新选择', 'error');
+                                memberInfo.characterId = null;
+                                AppData.saveData();
+                                return;
+                            }
+                        } else if (AppData.currentUser.role !== 'admin') {
+                            showToast('错误', '请先选择角色卡', 'error');
+                            return;
+                        }
+                        enterRoom();
+                    } else {
+                        if (!AppData.currentCharacter && AppData.currentUser.role !== 'admin') {
+                            showToast('错误', '请先选择角色卡', 'error');
+                            return;
+                        }
+                        room.members.push({
+                            userId: AppData.currentUser.id,
+                            characterId: AppData.currentCharacter ? AppData.currentCharacter.id : null,
+                            role: AppData.currentUser.role === 'admin' ? 'kp' : 'player'
+                        });
+                        AppData.currentRoom = room;
+                        AppData.saveData();
+                        enterRoom();
+                    }
+                });
+            });
+        }
+        
+        // 获取成功等级
+        function getSuccessLevel(result, skillValue) {
+            if (result <= skillValue) {
+                if (result <= Math.floor(skillValue / 5)) return '极难成功';
+                else if (result <= Math.floor(skillValue / 2)) return '困难成功';
+                else return '普通成功';
+            } else {
+                if (result >= 96) return '大失败';
+                else return '失败';
+            }
+        }
+
+        // 进入房间（完整版）
+        function enterRoom() {
+            if (!AppData.currentRoom) return;
+            
+            const roomNameHeader = document.getElementById('room-name-header');
+            const roomAnnouncement = document.getElementById('room-announcement');
+            const roomMembers = document.getElementById('room-members');
+            const roomChat = document.getElementById('room-chat');
+            const secretDiceToggle = document.getElementById('secret-dice-toggle');
+            const toggleSecretDiceBtn = document.getElementById('toggle-secret-dice');
+            const secretDiceStatus = document.getElementById('secret-dice-status');
+            
+            if (AppData.currentRoom.secretDiceMode === undefined) {
+                AppData.currentRoom.secretDiceMode = false;
+            }
+            
+            if (AppData.currentUser.role === 'admin') {
+                secretDiceToggle.classList.remove('hidden');
+                updateSecretDiceToggle();
+            } else {
+                secretDiceToggle.classList.add('hidden');
+            }
+            
+            toggleSecretDiceBtn.onclick = function() {
+                AppData.currentRoom.secretDiceMode = !AppData.currentRoom.secretDiceMode;
+                updateSecretDiceToggle();
+                AppData.saveData();
+                showToast('成功', `暗骰模式已${AppData.currentRoom.secretDiceMode ? '开启' : '关闭'}`, 'success');
+            };
+            
+            function updateSecretDiceToggle() {
+                if (AppData.currentRoom.secretDiceMode) {
+                    secretDiceStatus.textContent = '关闭暗骰';
+                    toggleSecretDiceBtn.innerHTML = '<i data-lucide="eye" class="h-4 w-4 mr-1"></i><span id="secret-dice-status">关闭暗骰</span>';
+                } else {
+                    secretDiceStatus.textContent = '开启暗骰';
+                    toggleSecretDiceBtn.innerHTML = '<i data-lucide="eye-off" class="h-4 w-4 mr-1"></i><span id="secret-dice-status">开启暗骰</span>';
+                }
+                lucide.createIcons();
+            }
+            
+            loadCharacterInfo();
+            
+            roomNameHeader.innerHTML = `
+                <i data-lucide="users" class="h-6 w-6 mr-2 text-primary"></i>
+                ${AppData.currentRoom.name}
+            `;
+            
+            roomAnnouncement.innerHTML = `<p>${AppData.currentRoom.announcement}</p>`;
+            
+            roomMembers.innerHTML = '';
+            AppData.currentRoom.members.forEach(member => {
+                const user = AppData.users.find(u => u.id === member.userId);
+                if (!user) return;
+                const memberDiv = document.createElement('div');
+                memberDiv.className = 'flex items-center space-x-3 p-2 hover:bg-surface-variant rounded';
+                let memberName;
+                if (member.role === 'kp') {
+                    memberName = `KP<${user.username}>`;
+                } else if (member.characterId) {
+                    const character = AppData.characters.find(char => char.id === member.characterId);
+                    memberName = character ? `${character.name}<${user.username}>` : user.username;
+                } else {
+                    memberName = user.username;
+                }
+                memberDiv.innerHTML = `
+                    <div class="flex-grow">
+                        <div class="font-medium ${member.role === 'kp' ? 'text-secondary' : 'text-primary'}">${memberName}</div>
+                        <div class="text-xs text-on-surface-variant">${member.role === 'kp' ? '主持人' : '调查员'}</div>
+                    </div>
+                    ${AppData.currentUser.id === AppData.currentRoom.ownerId ? `
+                        <button class="kick-member text-on-surface-variant hover:text-error" data-user-id="${user.id}">
+                            <i data-lucide="x-circle" class="h-4 w-4"></i>
+                        </button>
+                    ` : ''}
+                `;
+                roomMembers.appendChild(memberDiv);
+            });
+            
+            roomChat.innerHTML = '';
+            AppData.currentRoom.diceLogs.forEach(log => {
+                const user = AppData.users.find(u => u.id === log.userId);
+                if (!user) return;
+                const messageDiv = document.createElement('div');
+                let senderName, senderRole;
+                if (log.userId === AppData.currentRoom.ownerId) {
+                    senderName = `KP<${user.username}>`;
+                    senderRole = 'kp';
+                } else if (log.characterId) {
+                    const character = AppData.characters.find(char => char.id === log.characterId);
+                    senderName = character ? `${character.name}<${user.username}>` : user.username;
+                    senderRole = 'player';
+                } else {
+                    senderName = user.username;
+                    senderRole = 'player';
+                }
+                messageDiv.className = `p-3 rounded ${senderRole === 'kp' ? 'bg-surface-variant/50' : 'bg-surface-variant/30'}`;
+                if (log.diceType) {
+                    messageDiv.innerHTML = `
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold ${senderRole === 'kp' ? 'text-secondary' : 'text-primary'}">${senderName}</span>
+                            <span class="text-on-surface-variant text-xs">${new Date(log.timestamp).toLocaleTimeString()}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>${log.message ? log.message + ' - ' : ''}投掷了 d${log.diceType}</span>
+                            <span class="text-2xl font-bold text-primary">${log.result}</span>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold ${senderRole === 'kp' ? 'text-secondary' : 'text-primary'}">${senderName}</span>
+                            <span class="text-on-surface-variant text-xs">${new Date(log.timestamp).toLocaleTimeString()}</span>
+                        </div>
+                        <div>${log.message}</div>
+                    `;
+                }
+                roomChat.appendChild(messageDiv);
+            });
+            
+            roomChat.scrollTop = roomChat.scrollHeight;
+            lucide.createIcons();
+            
+            document.querySelectorAll('.kick-member').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.userId;
+                    if (userId === AppData.currentUser.id) {
+                        showToast('错误', '不能踢出自己', 'error');
+                        return;
+                    }
+                    if (confirm('确定要踢出这个成员吗？')) {
+                        AppData.currentRoom.members = AppData.currentRoom.members.filter(member => member.userId !== userId);
+                        AppData.saveData();
+                        enterRoom();
+                        showToast('成功', '成员已踢出', 'success');
+                    }
+                });
+            });
+            
+            showSection('room-interior-section');
+        }
+        
+        // 加载用户列表
+        function loadUsers() {
+            const usersTableBody = document.getElementById('users-table-body');
+            usersTableBody.innerHTML = '';
+            if (AppData.users.length === 0) {
+                usersTableBody.innerHTML = '<tr><td colspan="4" class="text-center py-4">暂无用户</td></tr>';
+                return;
+            }
+            AppData.users.forEach(user => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-white/10 hover:bg-surface-variant/30';
+                row.innerHTML = `
+                    <td class="py-2 px-3">
+                        <div class="flex items-center space-x-2">
+                            <img src="${user.avatar}" alt="${user.username}" class="w-6 h-6 rounded-full">
+                            <span>${user.username}</span>
+                        </div>
+                    </td>
+                    <td class="py-2 px-3">
+                        <span class="px-2 py-0.5 rounded text-xs ${user.role === 'admin' ? 'bg-secondary/20 text-secondary' : 'bg-primary/20 text-primary'}">${user.role === 'admin' ? '管理员' : '用户'}</span>
+                    </td>
+                    <td class="py-2 px-3">
+                        <span class="px-2 py-0.5 rounded text-xs ${
+                            user.status === 'approved' ? 'bg-green-500/20 text-green-400' : 
+                            user.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' : 
+                            'bg-red-500/20 text-red-400'
+                        }">${
+                            user.status === 'approved' ? '已批准' : 
+                            user.status === 'pending' ? '待审核' : 
+                            '已拒绝'
+                        }</span>
+                    </td>
+                    <td class="py-2 px-3">
+                        <div class="flex space-x-1">
+                            ${user.status === 'pending' ? `
+                                <button class="approve-user text-green-500 hover:text-green-400" data-id="${user.id}">
+                                    <i data-lucide="check" class="h-4 w-4"></i>
+                                </button>
+                                <button class="reject-user text-red-500 hover:text-red-400" data-id="${user.id}">
+                                    <i data-lucide="x" class="h-4 w-4"></i>
+                                </button>
+                            ` : ''}
+                            <button class="reset-password text-primary hover:text-primary/80" data-id="${user.id}">
+                                <i data-lucide="key" class="h-4 w-4"></i>
+                            </button>
+                            <button class="delete-user text-error hover:text-error/80" data-id="${user.id}">
+                                <i data-lucide="trash-2" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                usersTableBody.appendChild(row);
+            });
+            lucide.createIcons();
+            // 绑定批准、拒绝、重置密码、删除用户事件（略，与之前相同，可保留原代码）
+            document.querySelectorAll('.approve-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.id;
+                    const user = AppData.users.find(u => u.id === userId);
+                    if (user) {
+                        user.status = 'approved';
+                        user.lastLogin = new Date().toISOString();
+                        AppData.saveData();
+                        loadUsers();
+                        showToast('成功', `已批准用户: ${user.username}`, 'success');
+                    }
+                });
+            });
+            document.querySelectorAll('.reject-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.id;
+                    const user = AppData.users.find(u => u.id === userId);
+                    if (user) {
+                        user.status = 'rejected';
+                        AppData.saveData();
+                        loadUsers();
+                        showToast('成功', `已拒绝用户: ${user.username}`, 'success');
+                    }
+                });
+            });
+            document.querySelectorAll('.reset-password').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.id;
+                    const user = AppData.users.find(u => u.id === userId);
+                    if (user) {
+                        const newPassword = prompt(`请输入 ${user.username} 的新密码:`);
+                        if (newPassword) {
+                            user.password = newPassword;
+                            AppData.saveData();
+                            showToast('成功', `已重置 ${user.username} 的密码`, 'success');
+                        }
+                    }
+                });
+            });
+            document.querySelectorAll('.delete-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.id;
+                    const user = AppData.users.find(u => u.id === userId);
+                    if (user) {
+                        if (user.role === 'admin' && AppData.users.filter(u => u.role === 'admin').length <= 1) {
+                            showToast('错误', '不能删除最后一个管理员账号', 'error');
+                            return;
+                        }
+                        if (confirm(`确定要删除用户 ${user.username} 吗？`)) {
+                            AppData.characters = AppData.characters.filter(char => char.userId !== userId);
+                            AppData.rooms.forEach(room => {
+                                room.members = room.members.filter(member => member.userId !== userId);
+                                if (room.ownerId === userId && room.members.length > 0) {
+                                    room.ownerId = room.members[0].userId;
+                                    room.members[0].role = 'kp';
+                                }
+                            });
+                            AppData.users = AppData.users.filter(u => u.id !== userId);
+                            if (AppData.currentUser && AppData.currentUser.id === userId) {
+                                AppData.currentUser = null;
+                                AppData.currentCharacter = null;
+                                AppData.currentRoom = null;
+                                localStorage.removeItem('cocCurrentUser');
+                                updateUserInterface();
+                                showSection('welcome-section');
+                            }
+                            AppData.saveData();
+                            loadUsers();
+                            showToast('成功', `已删除用户: ${user.username}`, 'success');
+                        }
+                    }
+                });
+            });
+        }
+        
+        // 加载个人资料数据
+        function loadProfileData() {
+            if (!AppData.currentUser) return;
+            document.getElementById('profile-username').textContent = AppData.currentUser.username;
+            document.getElementById('profile-avatar').src = AppData.currentUser.avatar;
+            document.getElementById('profile-biography').textContent = AppData.currentUser.biography || '暂无履历';
+        }
+        
+        // 加载角色卡信息（用于房间内显示）
+        function loadCharacterInfo() {
+            if (!AppData.currentCharacter) {
+                document.getElementById('character-info').classList.add('hidden');
+                return;
+            }
+            const characterInfo = document.getElementById('character-info');
+            const characterName = document.getElementById('character-name-display');
+            const characterOccupation = document.getElementById('character-occupation-display');
+            const characterStrength = document.getElementById('character-strength');
+            const characterDexterity = document.getElementById('character-dexterity');
+            const characterIntelligence = document.getElementById('character-intelligence');
+            const characterConstitution = document.getElementById('character-constitution');
+            const characterAppearance = document.getElementById('character-appearance');
+            const characterEducation = document.getElementById('character-education');
+            const characterSize = document.getElementById('character-size');
+            const characterLuck = document.getElementById('character-luck');
+            const characterSkills = document.getElementById('character-skills');
+            
+            characterInfo.classList.remove('hidden');
+            characterName.textContent = AppData.currentCharacter.name;
+            characterOccupation.textContent = AppData.currentCharacter.attributes.occupation;
+            characterStrength.textContent = AppData.currentCharacter.attributes.strength;
+            characterDexterity.textContent = AppData.currentCharacter.attributes.dexterity;
+            characterIntelligence.textContent = AppData.currentCharacter.attributes.intelligence;
+            characterConstitution.textContent = AppData.currentCharacter.attributes.constitution;
+            characterAppearance.textContent = AppData.currentCharacter.attributes.appearance;
+            characterEducation.textContent = AppData.currentCharacter.attributes.education;
+            characterSize.textContent = AppData.currentCharacter.attributes.size;
+            characterLuck.textContent = AppData.currentCharacter.attributes.luck;
+            
+            characterSkills.innerHTML = '';
+            AppData.currentCharacter.skills.forEach(skill => {
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'flex justify-between items-center p-2 hover:bg-surface-variant rounded cursor-pointer';
+                skillDiv.innerHTML = `<span>${skill.name}</span><span class="font-medium">${skill.value}</span>`;
+                skillDiv.addEventListener('click', () => {
+                    rollRoomDice(100, { name: skill.name, value: skill.value });
+                });
+                characterSkills.appendChild(skillDiv);
+            });
+            
+            characterStrength.addEventListener('click', () => {
+                rollRoomDice(100, { name: '力量', value: AppData.currentCharacter.attributes.strength });
+            });
+            characterDexterity.addEventListener('click', () => {
+                rollRoomDice(100, { name: '敏捷', value: AppData.currentCharacter.attributes.dexterity });
+            });
+            characterIntelligence.addEventListener('click', () => {
+                rollRoomDice(100, { name: '智力', value: AppData.currentCharacter.attributes.intelligence });
+            });
+            characterConstitution.addEventListener('click', () => {
+                rollRoomDice(100, { name: '体质', value: AppData.currentCharacter.attributes.constitution });
+            });
+        }
+        
+        // 导出聊天记录
+        function exportChatLogs() {
+            if (!AppData.currentRoom || !AppData.currentRoom.diceLogs || AppData.currentRoom.diceLogs.length === 0) {
+                showToast('错误', '没有可导出的聊天记录', 'error');
+                return;
+            }
+            let exportContent = `房间：${AppData.currentRoom.name}\n导出时间：${new Date().toLocaleString()}\n\n========================================\n\n`;
+            const sortedLogs = [...AppData.currentRoom.diceLogs].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            sortedLogs.forEach(log => {
+                const time = new Date(log.timestamp).toLocaleTimeString();
+                let userName = '';
+                const user = AppData.users.find(u => u.id === log.userId);
+                if (user) {
+                    if (user.role === 'admin') {
+                        userName = `KP<${user.username}>`;
+                    } else {
+                        if (log.characterId) {
+                            const character = AppData.characters.find(c => c.id === log.characterId);
+                            userName = character ? `${character.name}<${user.username}>` : user.username;
+                        } else {
+                            userName = user.username;
+                        }
+                    }
+                } else {
+                    userName = '未知用户';
+                }
+                if (log.message) {
+                    exportContent += `[${time}] ${userName}：${log.message}\n`;
+                } else if (log.diceType) {
+                    exportContent += `[${time}] ${userName} 投掷了 d${log.diceType} = ${log.result}\n`;
+                    if (log.skillCheck) {
+                        exportContent += `    ${log.skillCheck.success ? '检定成功' : '检定失败'}${log.skillCheck.level ? ` (${log.skillCheck.level})` : ''}\n`;
+                    }
+                }
+                exportContent += '\n';
+            });
+            const blob = new Blob([exportContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${AppData.currentRoom.name}_聊天记录.doc`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+            showToast('成功', '聊天记录导出成功', 'success');
+        }
+        
+        // 显示通知
+        function showToast(title, message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            switch (type) {
+                case 'success': toastIcon.innerHTML = '<i data-lucide="check-circle" class="h-5 w-5 text-green-500"></i>'; break;
+                case 'error': toastIcon.innerHTML = '<i data-lucide="x-circle" class="h-5 w-5 text-red-500"></i>'; break;
+                case 'warning': toastIcon.innerHTML = '<i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-500"></i>'; break;
+                default: toastIcon.innerHTML = '<i data-lucide="info" class="h-5 w-5 text-blue-500"></i>';
+            }
+            lucide.createIcons();
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => hideToast(), 3000);
+        }
+        
+        // 隐藏通知
+        function hideToast() {
+            document.getElementById('toast').classList.add('translate-y-20', 'opacity-0');
+        }
+    </script>
+
+</body></html>
